@@ -7,7 +7,7 @@ function ProjectCard(props) {
 			<img class="project-image" src={props.project.image} alt="" loading="lazy" width="480" height="250" />
 			<div class="project-body">
 				<h3 class="card-title">
-					<a href={props.project.video} target="_blank" rel="noopener noreferrer" class="stretched-link">
+					<a href={props.project.link} target="_blank" rel="noopener noreferrer" class="stretched-link">
 						{props.project.name}
 						<span class="arrow" aria-hidden="true">
 							↗
@@ -19,8 +19,8 @@ function ProjectCard(props) {
 					<For each={props.project.tech}>{(tech) => <li class="chip">{tech}</li>}</For>
 				</ul>
 				<div class="card-links">
-					<a href={props.project.video} target="_blank" rel="noopener noreferrer">
-						Demo video
+					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
+						{props.project.linkLabel}
 					</a>
 					<Show when={props.project.source}>
 						<a href={props.project.source} target="_blank" rel="noopener noreferrer">
