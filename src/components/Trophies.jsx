@@ -1,3 +1,4 @@
+import { modalFocus } from '../utils/modalFocus';
 import { createEffect, For, on, Show } from 'solid-js';
 import { ACHIEVEMENTS, resetAchievements, unlocked } from '../state/achievements';
 import { setTrophiesOpen, trophiesOpen } from '../state/ui';
@@ -17,13 +18,13 @@ function Trophies() {
 
 	return (
 		<>
-			<button class="trophy-button" onClick={() => setTrophiesOpen(true)} aria-label={`Achievements: ${earned()} of ${ACHIEVEMENTS.length}`}>
+			<button class="trophy-button" onClick={() => setTrophiesOpen(true)} aria-label={`Achievements: ${earned()}/${ACHIEVEMENTS.length}`}>
 				🏆 {earned()}/{ACHIEVEMENTS.length}
 			</button>
 
 			<Show when={trophiesOpen()}>
 				<div class="overlay" onClick={close} onKeyDown={(e) => e.key === 'Escape' && close()}>
-					<div class="trophies" role="dialog" aria-modal="true" aria-labelledby="trophies-title" onClick={(e) => e.stopPropagation()}>
+					<div class="trophies" ref={modalFocus} role="dialog" aria-modal="true" aria-labelledby="trophies-title" onClick={(e) => e.stopPropagation()}>
 						<header class="trophies-header">
 							<h2 id="trophies-title">Achievements</h2>
 							<button ref={closeButton} class="icon-button" onClick={close} aria-label="Close">
@@ -40,7 +41,7 @@ function Trophies() {
 							{earned()} of {ACHIEVEMENTS.length} unlocked
 						</p>
 
-						<ul class="trophies-list">
+						<ul class="trophies-list" tabindex="0" aria-label="Achievements list">
 							<For each={ACHIEVEMENTS}>
 								{(a) => (
 									<li classList={{ earned: unlocked().has(a.id), 'computer-only': a.computerOnly && !unlocked().has(a.id) }}>

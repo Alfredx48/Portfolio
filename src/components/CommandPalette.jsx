@@ -1,3 +1,4 @@
+import { modalFocus } from '../utils/modalFocus';
 import { useLocation, useNavigate } from '@solidjs/router';
 import { createEffect, createMemo, createSignal, For, on, Show } from 'solid-js';
 import resumePdf from '../assets/Resume.pdf';
@@ -120,13 +121,14 @@ function CommandPalette() {
 	return (
 		<Show when={paletteOpen()}>
 			<div class="overlay" onClick={close}>
-				<div class="palette" role="dialog" aria-modal="true" aria-label="Command palette" onClick={(e) => e.stopPropagation()}>
+				<div class="palette" ref={modalFocus} role="dialog" aria-modal="true" aria-label="Command palette" onClick={(e) => e.stopPropagation()}>
 					<input
 						ref={input}
 						class="palette-input"
 						type="text"
 						placeholder="Where to? Try “memory” or “résumé”"
 						role="combobox"
+						aria-label="Find a command"
 						aria-expanded="true"
 						aria-controls="palette-list"
 						aria-activedescendant={results().length ? `palette-option-${active()}` : undefined}
@@ -137,7 +139,7 @@ function CommandPalette() {
 						}}
 						onKeyDown={handleKeyDown}
 					/>
-					<ul id="palette-list" class="palette-list" role="listbox" ref={list}>
+					<ul id="palette-list" class="palette-list" tabindex="-1" role="listbox" ref={list}>
 						<For each={results()} fallback={<li class="palette-empty">Nothing matches “{query()}”</li>}>
 							{(command, index) => (
 								<li

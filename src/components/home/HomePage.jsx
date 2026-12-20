@@ -10,7 +10,7 @@ function HomePage() {
 	const [activeSection, setActiveSection] = createSignal('projects');
 
 	onMount(() => {
-		document.title = 'Alfred Shaheen';
+		document.title = 'Alfred Shaheen | Full Stack Software Engineer';
 
 		// Highlight the nav item for whichever section is crossing the upper third of the screen
 		const observer = new IntersectionObserver(

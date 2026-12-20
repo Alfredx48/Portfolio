@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alfredshaheen.dev/sitemap.xml

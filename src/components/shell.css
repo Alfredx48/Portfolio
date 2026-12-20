@@ -8,6 +8,7 @@
 }
 
 .logo {
+	object-fit: contain;
 	width: 64px;
 	height: 64px;
 	border-radius: 22%;

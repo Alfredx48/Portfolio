@@ -1,3 +1,11 @@
+@font-face {
+	font-family: 'Inter var';
+	src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
 :root {
 	--bg: #262f43;
 	--bg-raised: #2e3850;

@@ -10,7 +10,7 @@ function About() {
 			</p>
 			<p>
 				Before my injury, I worked at my family’s deli in Menlo Park. Today I build the software that takes
-				orders there. I know what it’s like to be on the other side of that kitchen screen.
+				orders there.
 			</p>
 		</section>
 	);
