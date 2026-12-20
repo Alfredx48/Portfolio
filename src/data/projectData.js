@@ -13,7 +13,7 @@ const projectData = [
 		link: 'https://thesciclub.com',
 		linkLabel: 'Live site',
 		description:
-			'An invite-only community on web, iOS and Android. Members find mentors, talk privately and RSVP to events.',
+			'An invite-only community with 100+ members on web, iOS and Android. Members find mentors, talk privately and RSVP to events.',
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
 			title: 'Who can read a conversation?',

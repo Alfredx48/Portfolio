@@ -18,5 +18,5 @@ The résumé uses the confirmed city and email. Keep telephone numbers off publi
 ## Still open
 
 - [Preferred roles and seniority]
-- [Optional approved aggregate usage numbers, reporting period and exclusions]
+- [Confirm approval to publish “100+ members”] Verified against Stats → Overview → current members on December 20, 2026. This is membership, not monthly active users.
 - [Exact first public web launch or first paid order only if those dates will be quoted]
