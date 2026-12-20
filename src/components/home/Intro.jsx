@@ -22,10 +22,10 @@ function Intro(props) {
 		<header class="intro">
 			<div>
 				<h1 class="intro-name">Alfred Shaheen</h1>
-				<h2 class="intro-title">Full Stack Software Engineer</h2>
+				<h2 class="intro-title">Software Engineer</h2>
+				<p class="role-focus">Frontend · Backend · Full-stack</p>
 				<p class="intro-tagline">
-					I build web and mobile apps, including a community for people with spinal cord injury and the ordering system that
-					runs my family’s deli.
+					I build React interfaces and the APIs behind them. My work includes a community for 100+ members and the ordering system for my family’s deli.
 				</p>
 
 				<div class="intro-actions">

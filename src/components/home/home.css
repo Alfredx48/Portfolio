@@ -37,6 +37,8 @@
 	letter-spacing: -0.01em;
 }
 
+.role-focus { margin-top: .25rem; color: var(--accent); font-weight: 500; }
+
 .intro-tagline {
 	max-width: 22rem;
 	margin-top: 1rem;
