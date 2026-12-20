@@ -250,3 +250,12 @@ describe('chooseMove', () => {
 		});
 	});
 });
+
+it('uses an available wildcard to win a board and respects a spent wildcard', () => {
+	const game = { ...position({ 0: 'XX.......' }, 'X', 4), wildcards: { X: 1, O: 1 } };
+	const choose = () => chooseMove(game, 'easy', () => 0, { allowWildcard: true });
+	expect(choose()).toBe(2);
+	expect(playMove(game, choose(), { wildcard: true }).boards[0]).toBe('X');
+	game.wildcards.X = 0;
+	expect(legalMoves(game)).toContain(choose());
+});

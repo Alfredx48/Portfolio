@@ -14,7 +14,9 @@ export default function CaseStudy(props) {
 				<div class="study-controls">
 					<For each={props.study.steps}>
 						{(item, i) => (
-							<button aria-pressed={step() === i()} onClick={() => setStep(i())}>{item.label}</button>
+							<button aria-pressed={step() === i()} onClick={() => setStep(i())}>
+								{item.label}
+							</button>
 						)}
 					</For>
 				</div>

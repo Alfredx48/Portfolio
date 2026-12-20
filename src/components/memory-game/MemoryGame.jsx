@@ -1,3 +1,4 @@
+import GameNotes from './GameNotes';
 import { createEffect, createSignal, For, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
 import { unlock } from '../../state/achievements';
 import { confetti } from '../../utils/confetti';
@@ -203,7 +204,8 @@ function MemoryGame() {
 		if (!event.target.closest('.memory-game') || event.target.closest('input,textarea,select,[contenteditable="true"]') || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
 		if (event.key.toLowerCase() !== 'p' || !canPause()) return;
 		event.preventDefault();
-		status() === 'paused' ? resume() : pause();
+		if (status() === 'paused') resume();
+		else pause();
 	};
 	document.addEventListener('keydown', pauseKey);
 
@@ -480,10 +482,7 @@ function MemoryGame() {
 				{announcement()}
 			</p>
 
-			<Show when={canPause()}>
-				<p class="mg-pause-note" role="status">{status() === 'paused' ? 'Paused — cards are hidden and the clock is stopped.' : 'Press P to pause or resume. Classic and Drift games also pause when you switch tabs.'}</p>
-			</Show>
-			<Show when={mode() === 'drift'}><p class="mg-drift-note" role="status"><strong>↝ {drifts()} drifts</strong> · {3 - misses() % 3} misses until the next shuffle. Matched pairs stay anchored; other cards move. Drift has its own best scores.</p></Show>
+			<GameNotes canPause={canPause()} status={status()} mode={mode()} misses={misses()} drifts={drifts()} />
 			<dl class="mg-stats">
 				<div>
 					<dt>Moves</dt>

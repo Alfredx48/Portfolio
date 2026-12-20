@@ -308,7 +308,7 @@ describe('Rpc', () => {
 		// Runs frames until the round ends, returning how many it took
 		const playOut = () => {
 			let frames = 0;
-			while (!screen.queryByRole('button', { name: 'New round' })) {
+			while (!document.body.textContent.includes('New round') || !screen.queryByRole('button', { name: 'New round' })) {
 				if (++frames > 30000) throw new Error('The round never ended');
 				flush();
 			}
@@ -321,7 +321,7 @@ describe('Rpc', () => {
 			for (let i = 0; i < 6; i++) fireEvent.click(screen.getByRole('button', { name: 'Increase speed' }));
 		};
 		const winnerLabel = () => {
-			const won = [...screen.getByText('Rounds won').parentElement.querySelectorAll('.rpc-count')].find((el) => /: 1$/.test(el.textContent));
+			const won = [...screen.getByText('Rounds won').parentElement.querySelectorAll('.rpc-count')].find((el) => el.textContent.endsWith(': 1'));
 			return won.textContent.replace(/: 1$/, '');
 		};
 

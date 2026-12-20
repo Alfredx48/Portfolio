@@ -1,0 +1,5 @@
+{
+  "overrides": [
+    { "files": ["**/*.jsx"], "rules": { "no-unassigned-vars": "off" } }
+  ]
+}

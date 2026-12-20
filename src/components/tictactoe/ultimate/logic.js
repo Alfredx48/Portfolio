@@ -306,6 +306,15 @@ const HARD = { maxDepth: 12, budgetMs: 120, maxNodes: 3e5 };
 //   devices too. Always finishes at least the first couple of plies.
 // `options` can override the hard limits ({ budgetMs, maxDepth, maxNodes, now }), mainly for tests.
 export function chooseMove(game, difficulty = 'hard', random = Math.random, options = {}) {
+	// Search a free board only when the AI can spend a wildcard to win a small board.
+	if (options.allowWildcard && game.forced !== null && game.wildcards?.[game.turn]) {
+		const free = { ...game, forced: null };
+		const wins = legalMoves(free).filter(index => Math.floor(index / 9) !== game.forced && winsBoard(free, index));
+		if (wins.length) {
+			const candidate = chooseMove(free, difficulty, random, options);
+			if (wins.includes(candidate)) return candidate;
+		}
+	}
 	const legal = legalMoves(game);
 	if (legal.length === 0) return null;
 

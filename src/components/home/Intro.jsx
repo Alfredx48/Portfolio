@@ -24,12 +24,17 @@ function Intro(props) {
 				<h1 class="intro-name">Alfred Shaheen</h1>
 				<h2 class="intro-title">Full Stack Software Engineer</h2>
 				<p class="intro-tagline">
-					I build web and mobile apps, including a community for people with spinal cord injury and the ordering system that runs my family’s deli.
+					I build web and mobile apps, including a community for people with spinal cord injury and the ordering system that
+					runs my family’s deli.
 				</p>
 
 				<div class="intro-actions">
-					<a href="#projects" class="btn">View projects</a>
-					<a href={resume} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+					<a href="#projects" class="btn">
+						View projects
+					</a>
+					<a href={resume} target="_blank" rel="noopener noreferrer">
+						Résumé (PDF)
+					</a>
 					<A href="/contact">Get in touch</A>
 				</div>
 				<nav class="section-nav" aria-label="Sections">
@@ -51,9 +56,9 @@ function Intro(props) {
 					</ul>
 				</nav>
 
-					<button class="palette-hint" onClick={() => setPaletteOpen(true)}>
-						or press <kbd>{shortcutLabel}</kbd> to jump anywhere
-					</button>
+				<button class="palette-hint" onClick={() => setPaletteOpen(true)}>
+					or press <kbd>{shortcutLabel}</kbd> to jump anywhere
+				</button>
 			</div>
 
 			<div class="secret-links">

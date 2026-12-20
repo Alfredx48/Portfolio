@@ -59,7 +59,7 @@ describe('simulateGame', () => {
 	it('samples the timeline from the start to the final state', () => {
 		const { timeline } = game;
 		expect(timeline[0]).toEqual({ t: 0, rock: 3, paper: 3, scissors: 3 });
-		expect(timeline.map((s) => s.t)).toEqual([...timeline.map((s) => s.t)].sort((a, b) => a - b));
+		expect(timeline.map((s) => s.t)).toEqual(timeline.map((s) => s.t).sort((a, b) => a - b));
 		const last = timeline[timeline.length - 1];
 		expect(last.t).toBeCloseTo(game.duration);
 		expect(last[game.winner]).toBe(9);

@@ -10,16 +10,26 @@ On desktop, a glowing blob follows your cursor. Move it around the empty space i
 - **Memory Game** (`/memory-game`): three difficulties, a timer, match combos, star ratings and saved best scores.
 - **TicTacToe** (`/tictactoe`): play a friend or an AI on Easy, Medium or Impossible, as X or O. Impossible is minimax with alpha-beta pruning; its test plays out every possible game against it and checks it never loses.
 
+The [games hub](/src/components/games/GamesHub.jsx) also features Neon Ricochet, Ultimate Tic-Tac-Toe, online play and a daily challenge.
+
+## Engineering examples
+
+- [Ultimate AI](src/components/tictactoe/ultimate/logic.js) and [tests](src/components/tictactoe/ultimate/logic.test.js)
+- [Simulation physics](src/components/rpc-simulator/simulation.js) and [wormholes](src/components/rpc-simulator/portals.js)
+- [Project case studies](src/data/projectData.js) use fictional examples only.
+
 ## Other things to find
 
 - **Command palette:** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to any section, game or link.
-- **Achievements:** ten of them, from finding the hidden links to holding the Impossible AI to a draw. A trophy counter appears once you earn the first one. Progress is saved in your browser.
+- **Achievements:** 28 of them, from finding the hidden links to holding the Impossible AI to a draw. Open achievements in Playground or use the trophy button on game pages. Progress is saved in your browser.
 - **↑ ↑ ↓ ↓ ← → ← → B A**
 
 ## Running it
 
 ```bash
-npm install
+npm ci
+npm run check     # lint, build and run all tests
+npm run format    # optional, formats src with Prettier
 npm run dev       # http://localhost:3000
 npm test          # Vitest in watch mode
 npm run build     # production build in dist/

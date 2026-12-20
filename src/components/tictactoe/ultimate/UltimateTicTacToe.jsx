@@ -134,15 +134,8 @@ function UltimateTicTacToe() {
 		const snapshot = game();
 		const level = difficulty();
 		const timer = setTimeout(() => {
-			let move = chooseMove(snapshot, level), wildcard = false;
-			if (snapshot.forced !== null && snapshot.wildcards?.[snapshot.turn]) {
-				const free = { ...snapshot, forced: null }, candidate = chooseMove(free, level);
-				if (candidate !== null && !legalMoves(snapshot).includes(candidate)) {
-					const after = playMove(snapshot, candidate, { wildcard: true });
-					if (after.result?.player === snapshot.turn || after.boards[Math.floor(candidate / 9)] === snapshot.turn) { move = candidate; wildcard = true; }
-				}
-			}
-			if (move !== null) place(move, wildcard);
+			const move = chooseMove(snapshot, level, Math.random, { allowWildcard: true });
+			if (move !== null) place(move, !legalMoves(snapshot).includes(move));
 		}, AI_DELAY_MS + Math.random() * 250);
 		onCleanup(() => clearTimeout(timer));
 	});

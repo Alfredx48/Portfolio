@@ -1,3 +1,4 @@
+import { paintPortals, teleport } from './portals';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import { unlock } from '../../state/achievements';
 import { confetti } from '../../utils/confetti';
@@ -115,33 +116,6 @@ function Rpc() {
 			ariaLabel: `Drop ${LABEL[type].toLowerCase()}`,
 		}));
 
-	const portalPoints = () => [{ x: size.width * 0.25, y: size.height * 0.52 }, { x: size.width * 0.75, y: size.height * 0.52 }];
-	const portalRadius = () => Math.max(RADIUS * 1.8, Math.min(size.width, size.height) * 0.065);
-	const drawPortals = () => {
-		if (!portals() || watch() || !ctx) return;
-		ctx.save();
-		portalPoints().forEach((point, i) => {
-			ctx.beginPath(); ctx.arc(point.x, point.y, portalRadius(), 0, Math.PI * 2);
-			ctx.fillStyle = i ? '#a78bfa22' : '#4fd1c522'; ctx.fill();
-			ctx.strokeStyle = i ? '#c4b5fd' : '#4fd1c5'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.stroke();
-			ctx.font = 'bold 13px system-ui'; ctx.fillStyle = i ? '#c4b5fd' : '#4fd1c5'; ctx.fillText(i ? 'B' : 'A', point.x, point.y);
-		}); ctx.restore();
-	};
-	const teleport = () => {
-		if (!portals()) return;
-		const points = portalPoints(), radius = portalRadius(); let moved = 0;
-		for (const entity of entities) {
-			if ((portalCooldown.get(entity) || 0) > simTime) continue;
-			const entered = points.findIndex(point => Math.hypot(entity.x - point.x, entity.y - point.y) <= radius * 0.72);
-			if (entered < 0) continue;
-			const exit = points[1 - entered], speed = Math.hypot(entity.vx, entity.vy) || 1;
-			entity.x = exit.x + (entity.vx / speed) * (radius + RADIUS);
-			entity.y = exit.y + (entity.vy / speed) * (radius + RADIUS);
-			portalCooldown.set(entity, simTime + 0.8); moved++;
-		}
-		if (moved) setTeleports(value => value + moved);
-		clampToBounds(entities, size.width, size.height);
-	};
 	const togglePortals = () => {
 		setPortals(value => !value);
 		if (roundStarted()) { setMeddled(true); setPortalUsed(true); }
@@ -150,7 +124,7 @@ function Rpc() {
 	const drawEntities = (list) => {
 		if (!ctx) return;
 		ctx.clearRect(0, 0, size.width, size.height);
-		drawPortals();
+		if (portals() && !watch() && ctx) paintPortals(ctx, size);
 		for (const e of list) ctx.fillText(EMOJI[e.type], e.x, e.y);
 	};
 
@@ -240,7 +214,8 @@ function Rpc() {
 		}
 		if (meddled() || portalUsed()) {
 			playSound('win');
-			return toast(`${message} Experimental round, so the bet doesn't count.`, 'info');
+			const reason = portalUsed() ? 'Experimental round' : 'You meddled';
+			return toast(`${message} ${reason}, so the bet doesn't count.`, 'info');
 		}
 		if (bet() !== winner) {
 			playSound('lose');
@@ -262,7 +237,11 @@ function Rpc() {
 	const advanceRound = (dt, time = performance.now()) => {
 		const converted = advance(entities, size.width, size.height, dt, simulation());
 		simTime += dt;
-		if (portals()) { setPortalUsed(true); teleport(); }
+		if (portals()) {
+			setPortalUsed(true);
+			const moved = teleport(entities, size, portalCooldown, simTime);
+			if (moved) setTeleports(value => value + moved);
+		}
 		setSimulatedSeconds(simTime);
 		draw();
 		if (converted > 0 && allowPop(time)) playSound('pop');
@@ -476,7 +455,7 @@ function Rpc() {
 					Reset
 				</button>
 				<button class="btn btn-ghost" onClick={stepOnce} disabled={running() || finished() || Boolean(watch()) || batchRunning()} title="Advance 0.1 simulated seconds while paused. This starts the round and locks predictions.">Step +0.1s</button>
-				<output class="rpc-step-clock" aria-label="Simulated time">{simulatedSeconds().toFixed(1)}s simulated</output>
+				<span role="timer" class="rpc-step-clock" aria-label="Simulated time">{simulatedSeconds().toFixed(1)}s simulated</span>
 				<SoundToggle />
 				<Show when={finished() && outcome()}>
 					<button class="btn btn-ghost" onClick={share}>
@@ -547,7 +526,7 @@ function Rpc() {
 				</div>
 			</div>
 
-			<div class="rpc-portal-tools"><button class="btn btn-ghost" aria-pressed={portals()} onClick={togglePortals} disabled={Boolean(watch()) || batchRunning()}>{portals() ? '◉ Portals on' : '◎ Enable portals'}</button><p role="status">{portals() ? `${teleports()} wormhole jumps · Enter A, emerge at B. Experimental rounds don’t score bets or predictions.` : 'Add a pair of wormholes and let the arena bend space.'}</p></div>
+			<div class="rpc-portal-tools"><button class="btn btn-ghost" aria-pressed={portals()} onClick={togglePortals} disabled={Boolean(watch()) || batchRunning()}>{portals() ? '◉ Portals on' : '◎ Enable portals'}</button><p aria-live="polite" aria-atomic="true">{portals() ? `${teleports()} wormhole jumps · Enter A, emerge at B. Experimental rounds don’t score bets or predictions.` : 'Add a pair of wormholes and let the arena bend space.'}</p></div>
 			<SandboxPanel
 				open={sandboxOpen}
 				rules={rules}

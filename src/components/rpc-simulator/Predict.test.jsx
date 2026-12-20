@@ -114,7 +114,7 @@ describe('predicting a round', () => {
 		callbacks.forEach((cb) => cb(now));
 	};
 	const playOut = () => {
-		for (let frames = 0; !screen.queryByRole('button', { name: 'New round' }); frames++) {
+		for (let frames = 0; !document.body.textContent.includes('New round') || !screen.queryByRole('button', { name: 'New round' }); frames++) {
 			if (frames > 30000) throw new Error('The round never ended');
 			flush();
 		}
