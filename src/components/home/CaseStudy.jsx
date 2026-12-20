@@ -9,6 +9,10 @@ export default function CaseStudy(props) {
 			<summary>Engineering case study</summary>
 			<h4>{props.study.title}</h4>
 			<p>{props.study.challenge}</p>
+			<figure class="study-screen">
+				<img loading="lazy" src={props.study.image} alt={props.study.alt} />
+				<figcaption>{props.study.caption}</figcaption>
+			</figure>
 			<figure>
 				<figcaption>Interactive example · Fictional data</figcaption>
 				<div class="study-controls">
@@ -27,6 +31,18 @@ export default function CaseStudy(props) {
 			</figure>
 			<h4>How it works</h4>
 			<p>{props.study.design}</p>
+			<h4>What I changed</h4>
+			<p>{props.study.result}</p>
+			<p class="study-release">{props.study.release}</p>
+			<div class="card-links">
+				<For each={props.study.links}>
+					{(link) => (
+						<a href={link.href} target="_blank" rel="noopener noreferrer">
+							{link.label}
+						</a>
+					)}
+				</For>
+			</div>
 		</details>
 	);
 }

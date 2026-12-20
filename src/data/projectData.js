@@ -1,3 +1,5 @@
+import kitchen from '../assets/projects/kitchen-demo.webp';
+import welcome from '../assets/projects/club-welcome.png';
 import sciClub from '../assets/projects/the-sci-club.webp';
 import mardinis from '../assets/projects/mardinis.webp';
 import semiGames from '../assets/projects/semi-addicting-games.webp';
@@ -14,7 +16,18 @@ const projectData = [
 			'An invite-only community on web, iOS and Android. Members find mentors, talk privately and RSVP to events.',
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
-			title: 'Keeping private conversations private',
+			title: 'Who can read a conversation?',
+			image: welcome,
+			caption: 'The SCI Club · Test site welcome screen, signed out',
+			alt: 'The SCI Club welcome page offers separate paths to join or sign in.',
+			result:
+				'I changed nine chat read rules to check membership once per query instead of once per row. Across 19 test users and 31 tables and functions, the same rows stayed visible before and after the change.',
+			release: 'Web by September 2026 · iOS November 5 · Android December 8, 2026',
+			links: [
+				{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-sci-club/id6825594961' },
+				{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.thesciclub.app' },
+				{ label: 'Source', href: 'https://github.com/Alfredx48/TheSciClub' },
+			],
 			challenge:
 				'Members need to discover peers without exposing their conversations to everyone in the community. An invitation controls entry, but access still depends on which conversation a member belongs to.',
 			steps: [
@@ -47,6 +60,12 @@ const projectData = [
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
 		study: {
 			title: 'When should the kitchen start cooking?',
+			image: kitchen,
+			caption: 'Kitchen board · Local build with fictional orders',
+			alt: 'The kitchen screen shows two orders in preparation, one ready for pickup and a selected paid ticket.',
+			release: 'Kitchen screen live since September 27, 2026',
+			result:
+				'I added timeouts to Stripe calls after a stalled lookup occupied all three server threads in a load test. The tracking page retries on its next poll. If the webhook cannot verify payment, it returns a temporary error so Stripe can retry.',
 			challenge:
 				'A customer can pay online or at pickup. The kitchen needs to know when a card order is paid, even if the customer closes the checkout screen.',
 			steps: [
@@ -67,7 +86,7 @@ const projectData = [
 				},
 			],
 			design:
-				'The server calculates prices instead of trusting the browser total. Card orders wait for payment confirmation. Pay-at-counter orders follow a separate path. Staff can mark an item sold out from the dashboard and manage orders from the Android kitchen app.',
+				'Rails prices the cart from the menu in PostgreSQL. Pay-at-counter orders go straight to the kitchen. For card orders, the server verifies the full payment before releasing the ticket. I shortened the active tracking refresh interval from 15 seconds to 5 so customers see kitchen updates sooner.',
 		},
 	},
 	{
