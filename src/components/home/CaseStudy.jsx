@@ -10,7 +10,15 @@ export default function CaseStudy(props) {
 			<h4>{props.study.title}</h4>
 			<p>{props.study.challenge}</p>
 			<figure class="study-screen">
-				<img loading="lazy" src={props.study.image} alt={props.study.alt} />
+				<div class="study-images">
+					<For each={props.study.screens}>
+						{(screen) => (
+							<a href={screen.src} target="_blank" rel="noopener noreferrer">
+								<img loading="lazy" src={screen.src} alt={screen.alt} />
+							</a>
+						)}
+					</For>
+				</div>
 				<figcaption>{props.study.caption}</figcaption>
 			</figure>
 			<figure>

@@ -1,5 +1,6 @@
 import kitchen from '../assets/projects/kitchen-demo.webp';
-import welcome from '../assets/projects/club-welcome.png';
+import light from '../assets/projects/club-light.png';
+import dark from '../assets/projects/club-dark.png';
 import sciClub from '../assets/projects/the-sci-club.webp';
 import mardinis from '../assets/projects/mardinis.webp';
 import semiGames from '../assets/projects/semi-addicting-games.webp';
@@ -17,9 +18,14 @@ const projectData = [
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
 			title: 'Who can read a conversation?',
-			image: welcome,
-			caption: 'The SCI Club · Test site welcome screen, signed out',
-			alt: 'The SCI Club welcome page offers separate paths to join or sign in.',
+			screens: [
+				{
+					src: light,
+					alt: 'Display settings in light mode with normal text and controls for contrast and link underlines.',
+				},
+				{ src: dark, alt: 'The same screen with dark mode and large text selected. The appearance options wrap to fit.' },
+			],
+			caption: 'Test account · Normal text in light mode and large text in dark mode',
 			result:
 				'I changed nine chat read rules to check membership once per query instead of once per row. Across 19 test users and 31 tables and functions, the same rows stayed visible before and after the change.',
 			release: 'Web by September 2026 · iOS November 5 · Android December 8, 2026',
@@ -60,9 +66,13 @@ const projectData = [
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
 		study: {
 			title: 'When should the kitchen start cooking?',
-			image: kitchen,
+			screens: [
+				{
+					src: kitchen,
+					alt: 'The kitchen screen shows two orders in preparation, one ready for pickup and a selected paid ticket.',
+				},
+			],
 			caption: 'Kitchen board · Local build with fictional orders',
-			alt: 'The kitchen screen shows two orders in preparation, one ready for pickup and a selected paid ticket.',
 			release: 'Kitchen screen live since September 27, 2026',
 			result:
 				'I added timeouts to Stripe calls after a stalled lookup occupied all three server threads in a load test. The tracking page retries on its next poll. If the webhook cannot verify payment, it returns a temporary error so Stripe can retry.',

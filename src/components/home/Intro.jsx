@@ -25,7 +25,8 @@ function Intro(props) {
 				<h2 class="intro-title">Software Engineer</h2>
 				<p class="role-focus">Frontend · Backend · Full-stack</p>
 				<p class="intro-tagline">
-					I build React interfaces and the APIs behind them. My work includes a community for 100+ members and the ordering system for my family’s deli.
+					I build React interfaces and the APIs behind them. My work includes a community for 100+ members and the ordering
+					system for my family’s deli.
 				</p>
 
 				<div class="intro-actions">
