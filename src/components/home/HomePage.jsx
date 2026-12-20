@@ -7,7 +7,7 @@ import Blob from './Blob';
 import './home.css';
 
 function HomePage() {
-	const [activeSection, setActiveSection] = createSignal('about');
+	const [activeSection, setActiveSection] = createSignal('projects');
 
 	onMount(() => {
 		document.title = 'Alfred Shaheen';
@@ -30,8 +30,8 @@ function HomePage() {
 			<div class="home">
 				<Intro activeSection={activeSection()} />
 				<div class="content">
-					<About />
 					<Projects />
+					<About />
 					<Playground />
 					<footer class="site-footer">
 						© {new Date().getFullYear()} Alfred Shaheen · Built with SolidJS and Vite

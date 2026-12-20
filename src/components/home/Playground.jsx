@@ -1,4 +1,5 @@
 import { A } from '@solidjs/router';
+import { setTrophiesOpen } from '../../state/ui';
 import { For } from 'solid-js';
 import playgroundData from '../../data/playgroundData';
 import '../games/hub-link.css';
@@ -13,6 +14,7 @@ function Playground() {
 				Small games built to try out ideas.{' '}
 				<span class="hover-only">They're also hidden somewhere on this page if you'd rather find them yourself.</span>
 			</p>
+			<button class="btn btn-ghost" onClick={() => setTrophiesOpen(true)}>View achievements</button>
 			<div class="card-list">
 				<For each={playgroundData}>
 					{(game) => (

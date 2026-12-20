@@ -455,3 +455,16 @@
 
 .game-card[href='/neon-ricochet'] { border-color: #6de0ec70; background: linear-gradient(115deg, #6de0ec0d, #b994ff0d), var(--bg-sunken); }
 .game-card[href='/neon-ricochet'] .game-icon { color: #6de0ec; }
+
+body:has(.home) .trophy-button { display: none; }
+.intro-actions a:not(.btn) { color: var(--accent); font-weight: 600; padding: .65rem 0; }
+.intro-actions a:hover { text-decoration: underline; }
+.palette-hint { margin-top: 1rem; }
+@media (max-width: 1024px) {
+	.intro { padding-bottom: .5rem; }
+	.intro-actions { margin-top: 1rem; gap: .25rem 1rem; }
+	.section-nav { display: block; margin-top: 1rem; }
+	.section-nav ul { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+	.nav-line, .section-nav li:first-child { display: none; }
+	.intro .socials { margin-top: 1rem; }
+}

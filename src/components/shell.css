@@ -13,27 +13,12 @@
 	border-radius: 22%;
 }
 
-/* On the home page it starts large in the middle of the screen, then tucks into the corner */
-.logo.logo-animated {
-	animation: logo-intro 1.4s cubic-bezier(0.5, -0.55, 0.3, 1) 0.8s both;
-}
-
 .logo-link:hover .logo {
 	box-shadow: 0 0 0 2px var(--accent);
 }
 
-@keyframes logo-intro {
-	from {
-		transform: translate(calc(50vw - 48px), calc(50vh - 48px)) scale(4);
-	}
-	to {
-		transform: none;
-	}
-}
-
 @media (max-width: 1024px) {
-	.logo,
-	.logo.logo-animated {
+	.logo {
 		width: 44px;
 		height: 44px;
 		animation: none;

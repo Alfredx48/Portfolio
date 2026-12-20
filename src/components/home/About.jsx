@@ -5,21 +5,12 @@ function About() {
 				About
 			</h2>
 			<p>
-				In 2019 a sudden turn of events left me paraplegic and set my life on a new path. Instead of letting it
-				limit me, I put that energy into technology and learned to program, and it became the thing I most want
-				to do.
+				In 2019 I became paraplegic and started learning to program. The SCI Club grew out of my own experience
+				with spinal cord injury. That’s why details like adjustable text and large tap targets matter to me.
 			</p>
 			<p>
-				I like building software that real people depend on. The SCI Club started from my own life: it's a
-				private community for people living with spinal cord injury, now on the web, the App Store and Google
-				Play, and built so it works for everyone who uses it. Mardini's Deli Cafe in Menlo Park is my family's
-				restaurant, where I worked before my injury; today its online orders and kitchen run on a system I
-				built. I care about the details that make an app
-				easy to use, because I notice when they're missing.
-			</p>
-			<p>
-				Adapting when plans change is something I've had a lot of practice at. I'm ready to bring that
-				resilience to a team building software that makes a difference.
+				Before my injury, I worked at my family’s deli in Menlo Park. Today I build the software that takes
+				orders there. I know what it’s like to be on the other side of that kitchen screen.
 			</p>
 		</section>
 	);
