@@ -1,4 +1,5 @@
 import { For, Show } from 'solid-js';
+import CaseStudy from './CaseStudy';
 import projectData from '../../data/projectData';
 
 function ProjectCard(props) {
@@ -7,7 +8,7 @@ function ProjectCard(props) {
 			<img class="project-image" src={props.project.image} alt="" loading="lazy" width="480" height="250" />
 			<div class="project-body">
 				<h3 class="card-title">
-					<a href={props.project.link} target="_blank" rel="noopener noreferrer" class="stretched-link">
+					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
 						{props.project.name}
 						<span class="arrow" aria-hidden="true">
 							↗
@@ -29,6 +30,7 @@ function ProjectCard(props) {
 					</Show>
 				</div>
 			</div>
+			<Show when={props.project.study}>{study => <CaseStudy study={study()} />}</Show>
 		</article>
 	);
 }
