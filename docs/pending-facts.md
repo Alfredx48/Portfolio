@@ -17,6 +17,6 @@ The résumé uses the confirmed city and email. Keep telephone numbers off publi
 
 ## Portfolio scope
 
-- Target roles include frontend, backend and full-stack engineering. No seniority claim.
+- Target roles include frontend, backend and full-stack engineering. Junior level, seeking a first engineering role. AI-assisted project work is separate from employment.
 - Approved wording: “100+ members”. Verified against Stats → Overview → current members on December 20, 2026. This is membership, not monthly active users.
 - Exact first public web launch and first paid order dates are unverified and omitted.

@@ -12,6 +12,10 @@ function About() {
 				Before my injury, I worked at my family’s deli in Menlo Park. Today I build the software that takes
 				orders there.
 			</p>
+			<p>
+				I’m looking for my first software engineering job. I used AI coding tools to help build these projects.
+				On The SCI Club, my contributions include onboarding, mentor filters and database permissions.
+			</p>
 		</section>
 	);
 }
