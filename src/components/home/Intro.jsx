@@ -40,7 +40,7 @@ function Intro(props) {
 					</For>
 				</div>
 				<button class="palette-hint" aria-label="Open command palette" onClick={() => setPaletteOpen(true)}>
-					<kbd>{shortcutLabel} K</kbd>
+					<kbd>{shortcutLabel}</kbd>
 				</button>
 				<Socials />
 			</div>
