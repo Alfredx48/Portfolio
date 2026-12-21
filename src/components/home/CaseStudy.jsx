@@ -53,6 +53,10 @@ export default function CaseStudy(props) {
 				<h2>Keeping pickup times current</h2>
 				<p>{props.study.tracking}</p>
 			</Show>
+			<Show when={props.study.groupOrdering}>
+				<h2>One ticket for the whole group</h2>
+				<p>{props.study.groupOrdering}</p>
+			</Show>
 			<Show when={props.study.benchmark}>
 				<h2>Faster event lookups</h2>
 				<p>{props.study.benchmark}</p>

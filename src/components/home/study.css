@@ -76,7 +76,8 @@
 }
 .screen-picker {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
 }
 .product-tour button {
 	border: 0;
@@ -185,6 +186,7 @@
 	}
 	.screen-picker button {
 		font-size: clamp(0.78rem, 3.6vw, 0.92rem);
+		padding-inline: 0;
 	}
 	.product-view {
 		grid-template-columns: 1fr;

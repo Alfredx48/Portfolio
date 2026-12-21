@@ -1,3 +1,4 @@
+import homeFeed from '../assets/projects/club-home.webp';
 import rsvp from '../assets/projects/club-rsvp.webp';
 import filters from '../assets/projects/club-filters.webp';
 import mentors from '../assets/projects/club-mentors.webp';
@@ -27,21 +28,28 @@ const projectData = [
 			slug: 'the-sci-club',
 			title: 'Finding a first wheelchair tennis clinic',
 			role: 'The SCI Club connects 100+ members through events, mentoring and chat. I’m the project’s top contributor by commit count. My work spans mentor search, private messaging and mobile notifications.',
-			preview: [events, chat],
+			preview: [homeFeed, events],
 			screens: [
+				{
+					label: 'Home',
+					title: 'Discover a clinic in the feed',
+					src: homeFeed,
+					alt: 'The Home feed shows Ari Demo’s invitation to an Oakland wheelchair tennis clinic and a reply from Jordan Demo about the coaches.',
+					text: 'A member sees Ari’s post about a wheelchair tennis clinic. Jordan’s reply says the coaches welcome beginners, so the member opens Events to find out more.',
+				},
 				{
 					label: 'Events',
 					title: 'Find a local event',
 					src: events,
 					alt: 'The Events list shows a wheelchair tennis clinic in Oakland with seven people going and an RSVP button.',
-					text: 'A member spots a wheelchair tennis clinic in Oakland. Before they RSVP, they want to know if they need their own sports chair.',
+					text: 'The Oakland listing shows the time, location and seven people going. Before signing up, the member wants to know whether they need their own sports chair.',
 				},
 				{
 					label: 'Mentors',
 					title: 'Find someone to ask',
 					src: mentors,
 					alt: 'The Mentors view lists five results with Ari Demo in Oakland first.',
-					text: 'The member switches to Mentors in the peer directory and finds Ari in Oakland. The distance filter helps narrow the list to people nearby.',
+					text: 'The member finds Ari, the author of the post, in the Mentors list. They can also filter by distance to find other mentors nearby.',
 					extra: filters,
 					extraLabel: 'View peer filters ↗',
 				},
@@ -112,7 +120,7 @@ const projectData = [
 		name: "Mardini's Deli Cafe",
 		metrics: [
 			['15s → 5s', 'order refresh interval'],
-			['2 ways to pay', 'online or at pickup'],
+			['Group orders', 'one link, one checkout'],
 		],
 		link: 'https://mardinismenlopark.com',
 		privateSource: true,
@@ -124,6 +132,7 @@ const projectData = [
 			title: 'Two sandwiches, from order to pickup',
 			role: 'I built online ordering for my family’s deli. Customers order on their phones, the kitchen works from a live ticket board, and both sides see when an order is ready.',
 			preview: [kitchen],
+			groupOrdering: 'For office lunches, the organizer shares a link and can set a deadline and a spending limit per person. Each person adds their own items with their name attached. The organizer checks out once and the kitchen gets a single ticket.',
 			screens: [
 				{
 					label: 'Menu',
