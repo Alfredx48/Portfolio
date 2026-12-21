@@ -1,5 +1,5 @@
 import { A } from '@solidjs/router';
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onMount, Show } from 'solid-js';
 import './study.css';
 
 export default function CaseStudy(props) {
@@ -64,6 +64,10 @@ export default function CaseStudy(props) {
 			<p>{props.study.design}</p>
 			<h2>What I changed</h2>
 			<p>{props.study.result}</p>
+			<Show when={props.study.benchmark}>
+				<h2>Event query performance</h2>
+				<p>{props.study.benchmark}</p>
+			</Show>
 			<h2>{props.study.screenTitle}</h2>
 			<p>{props.study.screenNote}</p>
 			<figure>

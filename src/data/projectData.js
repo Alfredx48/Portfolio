@@ -1,8 +1,6 @@
 import kitchen from '../assets/projects/kitchen-demo.webp';
 import light from '../assets/projects/club-light.png';
 import dark from '../assets/projects/club-dark.png';
-import sciClub from '../assets/projects/the-sci-club.webp';
-import mardinis from '../assets/projects/mardinis.webp';
 import semiGames from '../assets/projects/semi-addicting-games.webp';
 
 // `link` is the main destination (a live site or a demo video) and `linkLabel`
@@ -10,11 +8,13 @@ import semiGames from '../assets/projects/semi-addicting-games.webp';
 const projectData = [
 	{
 		name: 'The SCI Club',
-		image: sciClub,
+		metrics: [
+			['100+', 'members'],
+			['87% less time', 'events query in testing'],
+		],
 		link: 'https://thesciclub.com',
 		linkLabel: 'Live site',
-		description:
-			'An invite-only community with 100+ members on web, iOS and Android. Members find mentors, talk privately and RSVP to events.',
+		description: 'People with spinal cord injuries find mentors, chat and RSVP to events on web, iOS and Android.',
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
 			slug: 'the-sci-club',
@@ -39,11 +39,14 @@ const projectData = [
 			caption: 'Test account · Normal text in light mode and large text in dark mode',
 			result:
 				'I changed nine chat read rules to check membership once per query instead of once per row. Across 19 test users and 31 tables and functions, the same rows stayed visible before and after the change.',
+			benchmark:
+				'I also changed how PostgreSQL reuses query plans for private events. On the test system, one events query took 47 ms instead of 364 ms, an 87% reduction. This measures database time for that query.',
 			release: 'Web by September 2026 · iOS November 5 · Android December 8, 2026',
 			links: [
 				{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-sci-club/id6825594961' },
 				{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.thesciclub.app' },
 				{ label: 'Source', href: 'https://github.com/Alfredx48/TheSciClub' },
+				{ label: 'Query measurement', href: 'https://github.com/Alfredx48/TheSciClub/commit/951239b9' },
 			],
 			challenge:
 				'Members need to discover peers without exposing their conversations to everyone in the community. An invitation controls entry, but access still depends on which conversation a member belongs to.',
@@ -70,10 +73,13 @@ const projectData = [
 	},
 	{
 		name: "Mardini's Deli Cafe",
-		image: mardinis,
+		metrics: [
+			['15s → 5s', 'order refresh interval'],
+			['2 ways to pay', 'online or at pickup'],
+		],
 		link: 'https://mardinismenlopark.com',
 		linkLabel: 'Live site',
-		description: 'Pickup ordering, Stripe payments and a live kitchen board for my family’s restaurant in Menlo Park.',
+		description: 'Customers order ahead and track pickup times. My family’s deli manages tickets on a live kitchen board.',
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
 		study: {
 			slug: 'mardinis',
@@ -124,11 +130,11 @@ const projectData = [
 	{
 		name: 'Semi-Addicting Games',
 		image: semiGames,
+		metrics: [['15 games', 'from a two-game school project']],
 		link: 'https://semi-addicting-games.netlify.app',
 		linkLabel: 'Live site',
 		source: 'https://github.com/Alfredx48/semi-addicting-games',
-		description:
-			'A 2022 school project rebuilt in 2026 as a 15-game arcade with touch controls, saved scores and online Tic-Tac-Toe.',
+		description: 'I rebuilt my 2022 school project in 2026 with touch controls, saved scores and online Tic-Tac-Toe.',
 		tech: ['React', 'Canvas', 'PeerJS', 'Vitest'],
 	},
 ];
