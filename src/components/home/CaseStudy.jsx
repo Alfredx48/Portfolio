@@ -1,10 +1,9 @@
 import { A } from '@solidjs/router';
-import { createSignal, For, onMount, Show } from 'solid-js';
+import { For, onMount, Show } from 'solid-js';
 import './study.css';
+import Walkthrough from './Walkthrough';
 
 export default function CaseStudy(props) {
-	const [step, setStep] = createSignal(0);
-	const current = () => props.study.steps[step()];
 	onMount(() => {
 		document.title = props.project.name + ' | Alfred Shaheen';
 	});
@@ -41,33 +40,22 @@ export default function CaseStudy(props) {
 			</header>
 			<h2>{props.study.title}</h2>
 			<p>{props.study.challenge}</p>
-			<figure class="example">
-				<figcaption>Interactive walkthrough · Fictional data</figcaption>
-				<ol class="flow" aria-label="System architecture">
-					<For each={props.study.flow}>
-						{([system, action], i) => (
+			<Walkthrough study={props.study} />
+			<Show when={props.study.work}>
+				<h2>More of my work</h2>
+				<ul class="study-work">
+					<For each={props.study.work}>
+						{([area, summary, commit]) => (
 							<li>
-								<button
-									aria-pressed={step() === i()}
-									aria-label={props.study.steps[i()].label}
-									aria-description={system + ' · ' + action}
-									onClick={() => setStep(i())}
-								>
-									<span>
-										0{i() + 1} · {props.study.steps[i()].label}
-									</span>
-									<strong>{system}</strong>
-									{action}
-								</button>
+								<a href={props.project.source + '/commit/' + commit} target="_blank" rel="noopener noreferrer">
+									{area} ↗
+								</a>
+								<p>{summary}</p>
 							</li>
 						)}
 					</For>
-				</ol>
-				<div aria-live="polite" aria-atomic="true">
-					<strong>{current().heading}</strong>
-					<p>{current().text}</p>
-				</div>
-			</figure>
+				</ul>
+			</Show>
 			<h2>How it works</h2>
 			<p>{props.study.design}</p>
 			<h2>What I changed</h2>

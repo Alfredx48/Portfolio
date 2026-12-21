@@ -20,11 +20,19 @@ const projectData = [
 		study: {
 			slug: 'the-sci-club',
 			title: 'Who can read a conversation?',
-			role: 'I contributed onboarding, peer discovery and mentor filters, then worked on the database rules that protect chats.',
-			flow: [
-				['React client', 'Requests a thread'],
-				['PostgreSQL', 'Checks membership'],
-				['Row security', 'Returns permitted rows'],
+			role: 'I’m the top contributor by commit count on The SCI Club. I’ve worked on everything from finding a mentor to keeping conversations private and delivering notifications on iOS and Android.',
+			work: [
+				[
+					'Members',
+					'I built mentor filters, updated onboarding and added accessibility details to event listings.',
+					'c86057c0',
+				],
+				[
+					'Mobile',
+					'I set up iOS and Android release builds and implemented push delivery through Apple and Firebase.',
+					'5e8688ca',
+				],
+				['Performance', 'I batched RSVP lookups and reused event data across cards on the home screen.', 'eab1c023'],
 			],
 			screenTitle: 'Reading the app on a phone',
 			screenNote:
@@ -53,18 +61,20 @@ const projectData = [
 			steps: [
 				{
 					label: 'Discover',
-					heading: 'Demo mentor · Adaptive sports',
-					text: 'A member finds a mentor with a shared interest.',
+					title: 'Find a mentor',
+					text: 'Pick a mentor who shares your interests. Both profiles are visible in the directory.',
+					action: 'Open chat',
 				},
 				{
 					label: 'Message',
-					heading: 'Direct message · Two participants',
-					text: '“Any tips for my first practice?” The conversation is private to the participants.',
+					title: 'Start a private chat',
+					text: 'You and your mentor can read this exchange. What happens if a third club member tries to open the same chat?',
+					action: 'Try another account',
 				},
 				{
 					label: 'Check access',
-					heading: 'Another member · No access',
-					text: 'Membership alone does not grant access to this direct message.',
+					title: 'Who sees the messages?',
+					text: 'Switch between accounts. PostgreSQL checks whether the viewer belongs to this conversation before returning messages.',
 				},
 			],
 			design:
@@ -86,11 +96,6 @@ const projectData = [
 			slug: 'mardinis',
 			title: 'When should the kitchen start cooking?',
 			role: 'I built the ordering system for my family’s deli. My work included handling slow Stripe responses and keeping pickup times current.',
-			flow: [
-				['Rails + PostgreSQL', 'Price the cart'],
-				['Stripe + Rails', 'Verify full payment'],
-				['Kitchen board', 'Show the paid ticket'],
-			],
 			screenTitle: 'From checkout to the kitchen',
 			screenNote:
 				'Staff can see what’s being made, open a ticket and add preparation time. A customer returning to the tracking page gets an immediate status check.',
@@ -110,18 +115,21 @@ const projectData = [
 			steps: [
 				{
 					label: 'Cart',
-					heading: 'Demo order · Two sandwiches',
-					text: 'Example menu price $8 each. The Rails server recalculates the total as $16.',
+					title: 'Build a pickup order',
+					text: 'Change the quantity to see the subtotal. At checkout, Rails calculates the price again from the menu in PostgreSQL.',
+					action: 'Choose payment',
 				},
-				{
-					label: 'Checkout',
-					heading: 'Card payment pending · $16',
-					text: 'The order stays off the kitchen board while payment is unconfirmed.',
-				},
+				{ label: 'Checkout', title: 'Choose how to pay', action: 'Confirm payment' },
 				{
 					label: 'Kitchen',
-					heading: 'Paid · Ready to prepare',
-					text: 'After payment confirmation the new order appears on the board with an audible alert.',
+					title: 'Run the kitchen',
+					text: 'Staff can add prep time to a ticket. Try adding five minutes, then check what the customer sees.',
+					action: 'View tracking',
+				},
+				{
+					label: 'Pickup',
+					title: 'Follow the order',
+					text: 'The tracking page checks every five seconds while active and immediately when reopened. Mark the ticket ready to see the customer update.',
 				},
 			],
 			design:
