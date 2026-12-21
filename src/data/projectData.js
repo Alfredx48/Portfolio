@@ -13,6 +13,7 @@ const projectData = [
 			['87% less time', 'events query in testing'],
 		],
 		link: 'https://thesciclub.com',
+		source: 'https://github.com/Alfredx48/TheSciClub',
 		linkLabel: 'Live site',
 		description: 'People with spinal cord injuries find mentors, chat and RSVP to events on web, iOS and Android.',
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
@@ -45,7 +46,6 @@ const projectData = [
 			links: [
 				{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-sci-club/id6825594961' },
 				{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.thesciclub.app' },
-				{ label: 'Source', href: 'https://github.com/Alfredx48/TheSciClub' },
 				{ label: 'Query measurement', href: 'https://github.com/Alfredx48/TheSciClub/commit/951239b9' },
 			],
 			challenge:
@@ -78,6 +78,7 @@ const projectData = [
 			['2 ways to pay', 'online or at pickup'],
 		],
 		link: 'https://mardinismenlopark.com',
+		privateSource: true,
 		linkLabel: 'Live site',
 		description: 'Customers order ahead and track pickup times. My family’s deli manages tickets on a live kitchen board.',
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
@@ -103,7 +104,7 @@ const projectData = [
 			caption: 'Kitchen board · Local build with fictional orders',
 			release: 'Kitchen screen live since September 27, 2026',
 			result:
-				'I added timeouts to Stripe calls after a stalled lookup occupied all three server threads in a load test. The tracking page retries on its next poll. If the webhook cannot verify payment, it returns a temporary error so Stripe can retry.',
+				'I added timeouts to Stripe calls after stalled lookups occupied all three server threads in a load test. The tracking page retries on its next poll. If the webhook cannot verify payment, it returns a temporary error so Stripe can retry.',
 			challenge:
 				'A customer can pay online or at pickup. The kitchen needs to know when a card order is paid, even if the customer closes the checkout screen.',
 			steps: [

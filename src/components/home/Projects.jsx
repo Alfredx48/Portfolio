@@ -49,6 +49,9 @@ function ProjectCard(props) {
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
 						{props.project.linkLabel}
 					</a>
+					<Show when={props.project.privateSource}>
+						<span>Private repository</span>
+					</Show>
 					<Show when={props.project.source}>
 						<a href={props.project.source} target="_blank" rel="noopener noreferrer">
 							Source

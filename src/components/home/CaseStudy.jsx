@@ -22,6 +22,14 @@ export default function CaseStudy(props) {
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
 						Live site
 					</a>
+					<Show when={props.project.source}>
+						<a href={props.project.source} target="_blank" rel="noopener noreferrer">
+							Source
+						</a>
+					</Show>
+					<Show when={props.project.privateSource}>
+						<span>Private repository</span>
+					</Show>
 					<For each={props.study.links}>
 						{(link) => (
 							<a href={link.href} target="_blank" rel="noopener noreferrer">

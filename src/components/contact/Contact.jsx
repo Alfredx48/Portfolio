@@ -9,7 +9,18 @@ const SERVICE_ID = 'service_vysbmr8';
 const TEMPLATE_ID = 'template_v2qnv8p';
 const PUBLIC_KEY = 'cWZHoBRw_PR2wBlwi';
 
+const email = 'shaheenalfred48@gmail.com';
+
 function Contact() {
+	const [copyStatus, setCopyStatus] = createSignal('');
+	const copyEmail = async () => {
+		try {
+			await navigator.clipboard.writeText(email);
+			setCopyStatus('Email address copied.');
+		} catch {
+			setCopyStatus('Select the email address above to copy it manually.');
+		}
+	};
 	let form;
 	const [sending, setSending] = createSignal(false);
 
@@ -23,7 +34,7 @@ function Contact() {
 			form.reset();
 			toast("Thanks! Your message is on its way. I'll get back to you soon.");
 		} catch {
-			toast('Sorry, the message failed to send. Please try again or reach me on LinkedIn.', 'error');
+			toast('Sorry, the message failed to send. Please try again or email me directly.', 'error');
 		} finally {
 			setSending(false);
 		}
@@ -36,8 +47,19 @@ function Contact() {
 					<span aria-hidden="true">←</span> Home
 				</A>
 				<h1 class="page-title">Get in touch</h1>
-				<p class="contact-lede">Have a role, a project or a question? Send me a message.</p>
+				<p class="contact-lede">
+					I’m looking for my first frontend, backend or full-stack role. Email me directly or use the form.
+				</p>
 
+				<div class="direct-contact">
+					<a href={'mailto:' + email}>{email}</a>
+					<button type="button" onClick={copyEmail}>
+						Copy email
+					</button>
+				</div>
+				<p class="copy-status" role="status">
+					{copyStatus()}
+				</p>
 				<form class="contact-form" ref={form} onSubmit={sendEmail}>
 					<label for="contact-name">Name</label>
 					<input id="contact-name" name="user_name" type="text" autocomplete="name" required />
