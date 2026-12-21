@@ -1,0 +1,122 @@
+.study {
+	width: min(100% - 2.5rem, 52rem);
+	margin: auto;
+	padding: 6rem 0 4rem;
+}
+.study header {
+	padding: 2rem 0;
+	border-bottom: 1px solid var(--border);
+}
+.study h1 {
+	font-size: clamp(2rem, 6vw, 4rem);
+	letter-spacing: -0.045em;
+	line-height: 1.15;
+	margin: 0.5rem 0;
+}
+.study h2 {
+	margin: 2rem 0 0.5rem;
+	line-height: 1.25;
+}
+.study p {
+	color: var(--text-muted);
+	max-width: 70ch;
+}
+.study .contribution {
+	font-size: 1.16rem;
+	margin-top: 1rem;
+	color: var(--text);
+}
+.study figure {
+	margin: 1.5rem 0;
+}
+.study figcaption {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+.study .example {
+	background: var(--bg-sunken);
+	padding: clamp(1rem, 3vw, 1.6rem);
+	border: 1px solid var(--border);
+	border-radius: 1rem;
+}
+.flow {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem;
+	margin: 1rem 0;
+}
+.flow li {
+	position: relative;
+}
+.flow li + li::before {
+	content: '→';
+	position: absolute;
+	left: -1.5rem;
+	top: 40%;
+	color: var(--accent);
+}
+.flow button {
+	padding: 0.8rem;
+	border: 1px solid var(--border);
+	width: 100%;
+	height: 100%;
+	text-align: left;
+	background: var(--bg);
+	border-radius: 0.65rem;
+	font-size: 0.88rem;
+}
+.flow strong {
+	display: block;
+	font-size: 1rem;
+	margin-top: 0.45rem;
+}
+.flow button[aria-pressed='true'] {
+	color: #10242c;
+	background: var(--accent);
+}
+.study-images {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	margin-bottom: 1rem;
+}
+.study-images img {
+	max-height: 36rem;
+	border-radius: 0.75rem;
+	margin-bottom: 0.45rem;
+}
+.study a {
+	color: var(--accent);
+}
+.study a:hover {
+	text-decoration: underline;
+}
+.study footer {
+	display: flex;
+	justify-content: space-between;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border);
+}
+@media (max-width: 650px) {
+	.flow {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+	.flow li + li::before {
+		content: '↓';
+		left: 50%;
+		top: -1.55rem;
+	}
+	.flow button {
+		padding: 0.55rem 0.8rem;
+	}
+	.flow strong {
+		margin: 0;
+	}
+	.study-images {
+		flex-direction: column;
+		align-items: center;
+	}
+}

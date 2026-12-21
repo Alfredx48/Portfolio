@@ -17,7 +17,18 @@ const projectData = [
 			'An invite-only community with 100+ members on web, iOS and Android. Members find mentors, talk privately and RSVP to events.',
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
+			slug: 'the-sci-club',
 			title: 'Who can read a conversation?',
+			role: 'I contributed onboarding, peer discovery and mentor filters, then worked on the database rules that protect chats.',
+			flow: [
+				['React client', 'Requests a thread'],
+				['PostgreSQL', 'Checks membership'],
+				['Row security', 'Returns permitted rows'],
+			],
+			screenTitle: 'Reading the app on a phone',
+			screenNote:
+				'Members can change text size, contrast and tap targets. With larger text, the appearance controls wrap onto a second line.',
+
 			screens: [
 				{
 					src: light,
@@ -54,7 +65,7 @@ const projectData = [
 				},
 			],
 			design:
-				'PostgreSQL row-level security checks access at the database, so hiding a conversation in React is not the privacy boundary. Capacitor brings the web app to iOS and Android. Adjustable text and large tap targets help members navigate on smaller screens.',
+				'PostgreSQL row-level security checks access at the database, so hiding a conversation in React is not the privacy boundary. A member outside a conversation should receive none of its messages, even if they know its ID.',
 		},
 	},
 	{
@@ -65,7 +76,18 @@ const projectData = [
 		description: 'Pickup ordering, Stripe payments and a live kitchen board for my family’s restaurant in Menlo Park.',
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
 		study: {
+			slug: 'mardinis',
 			title: 'When should the kitchen start cooking?',
+			role: 'I built the ordering system for my family’s deli. My work included handling slow Stripe responses and keeping pickup times current.',
+			flow: [
+				['Rails + PostgreSQL', 'Price the cart'],
+				['Stripe + Rails', 'Verify full payment'],
+				['Kitchen board', 'Show the paid ticket'],
+			],
+			screenTitle: 'From checkout to the kitchen',
+			screenNote:
+				'Staff can see what’s being made, open a ticket and add preparation time. A customer returning to the tracking page gets an immediate status check.',
+
 			screens: [
 				{
 					src: kitchen,

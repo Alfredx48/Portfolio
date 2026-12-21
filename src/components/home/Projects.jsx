@@ -1,5 +1,5 @@
 import { For, Show } from 'solid-js';
-import CaseStudy from './CaseStudy';
+import { A } from '@solidjs/router';
 import projectData from '../../data/projectData';
 
 function ProjectCard(props) {
@@ -30,7 +30,13 @@ function ProjectCard(props) {
 					</Show>
 				</div>
 			</div>
-			<Show when={props.project.study}>{study => <CaseStudy study={study()} />}</Show>
+			<Show when={props.project.study}>
+				{(study) => (
+					<A class="study-link" href={'/projects/' + study().slug}>
+						Engineering case study
+					</A>
+				)}
+			</Show>
 		</article>
 	);
 }

@@ -7,6 +7,7 @@ import App from './App';
 import HomePage from './components/home/HomePage';
 import NotFound from './components/NotFound';
 
+const StudyPage = lazy(() => import('./components/home/StudyPage'));
 const Contact = lazy(() => import('./components/contact/Contact'));
 const TicTacToe = lazy(() => import('./components/tictactoe/TicTacToe'));
 const MemoryGame = lazy(() => import('./components/memory-game/MemoryGame'));
@@ -20,6 +21,7 @@ render(
 	() => (
 		<Router root={App}>
 			<Route path="/" component={HomePage} />
+			<Route path="/projects/:slug" component={StudyPage} />
 			<Route path="/contact" component={Contact} />
 			<Route path="/tictactoe" component={TicTacToe} />
 			<Route path="/tictactoe/ultimate" component={UltimateTicTacToe} />

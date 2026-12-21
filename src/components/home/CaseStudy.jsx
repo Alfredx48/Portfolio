@@ -1,56 +1,88 @@
-import { createSignal, For } from 'solid-js';
+import { A } from '@solidjs/router';
+import { createSignal, For, onMount } from 'solid-js';
+import './study.css';
 
-// Local illustrations only. No application sessions, APIs or production records.
 export default function CaseStudy(props) {
 	const [step, setStep] = createSignal(0);
 	const current = () => props.study.steps[step()];
+	onMount(() => {
+		document.title = props.project.name + ' | Alfred Shaheen';
+	});
 	return (
-		<details class="study">
-			<summary>Engineering case study</summary>
-			<h4>{props.study.title}</h4>
+		<article class="study">
+			<A href="/#projects" class="back-link">
+				← All projects
+			</A>
+			<header>
+				<p class="eyebrow">Engineering case study</p>
+				<h1>{props.project.name}</h1>
+				<p>{props.study.release}</p>
+				<p class="contribution">{props.study.role}</p>
+				<div class="card-links">
+					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
+						Live site
+					</a>
+					<For each={props.study.links}>
+						{(link) => (
+							<a href={link.href} target="_blank" rel="noopener noreferrer">
+								{link.label}
+							</a>
+						)}
+					</For>
+				</div>
+			</header>
+			<h2>{props.study.title}</h2>
 			<p>{props.study.challenge}</p>
-			<figure class="study-screen">
+			<figure class="example">
+				<figcaption>Interactive walkthrough · Fictional data</figcaption>
+				<ol class="flow" aria-label="System architecture">
+					<For each={props.study.flow}>
+						{([system, action], i) => (
+							<li>
+								<button
+									aria-pressed={step() === i()}
+									aria-label={props.study.steps[i()].label}
+									aria-description={system + ' · ' + action}
+									onClick={() => setStep(i())}
+								>
+									<span>
+										0{i() + 1} · {props.study.steps[i()].label}
+									</span>
+									<strong>{system}</strong>
+									{action}
+								</button>
+							</li>
+						)}
+					</For>
+				</ol>
+				<div aria-live="polite" aria-atomic="true">
+					<strong>{current().heading}</strong>
+					<p>{current().text}</p>
+				</div>
+			</figure>
+			<h2>How it works</h2>
+			<p>{props.study.design}</p>
+			<h2>What I changed</h2>
+			<p>{props.study.result}</p>
+			<h2>{props.study.screenTitle}</h2>
+			<p>{props.study.screenNote}</p>
+			<figure>
 				<div class="study-images">
 					<For each={props.study.screens}>
 						{(screen) => (
 							<a href={screen.src} target="_blank" rel="noopener noreferrer">
 								<img loading="lazy" src={screen.src} alt={screen.alt} />
+								Open full size ↗
 							</a>
 						)}
 					</For>
 				</div>
 				<figcaption>{props.study.caption}</figcaption>
 			</figure>
-			<figure>
-				<figcaption>Interactive example · Fictional data</figcaption>
-				<div class="study-controls">
-					<For each={props.study.steps}>
-						{(item, i) => (
-							<button aria-pressed={step() === i()} onClick={() => setStep(i())}>
-								{item.label}
-							</button>
-						)}
-					</For>
-				</div>
-				<div aria-live="polite">
-					<strong>{current().heading}</strong>
-					<p>{current().text}</p>
-				</div>
-			</figure>
-			<h4>How it works</h4>
-			<p>{props.study.design}</p>
-			<h4>What I changed</h4>
-			<p>{props.study.result}</p>
-			<p class="study-release">{props.study.release}</p>
-			<div class="card-links">
-				<For each={props.study.links}>
-					{(link) => (
-						<a href={link.href} target="_blank" rel="noopener noreferrer">
-							{link.label}
-						</a>
-					)}
-				</For>
-			</div>
-		</details>
+			<footer>
+				<A href="/#projects">← All projects</A>
+				<A href="/contact">Get in touch →</A>
+			</footer>
+		</article>
 	);
 }
