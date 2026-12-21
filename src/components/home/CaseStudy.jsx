@@ -1,6 +1,7 @@
 import { A } from '@solidjs/router';
 import { For, onMount, Show } from 'solid-js';
 import './study.css';
+import ProductTour from './ProductTour';
 import Walkthrough from './Walkthrough';
 
 export default function CaseStudy(props) {
@@ -8,7 +9,7 @@ export default function CaseStudy(props) {
 		document.title = props.project.name + ' | Alfred Shaheen';
 	});
 	return (
-		<article class="study">
+		<article class="study" classList={{ restaurant: props.study.slug === 'mardinis' }}>
 			<A href="/#projects" class="back-link">
 				← All projects
 			</A>
@@ -39,8 +40,23 @@ export default function CaseStudy(props) {
 				</div>
 			</header>
 			<h2>{props.study.title}</h2>
-			<p>{props.study.challenge}</p>
-			<Walkthrough study={props.study} />
+			<p class="screen-note">Screenshots from a local build · Fictional data</p>
+			<ProductTour screens={props.study.screens} />
+			<h2>{props.study.designTitle}</h2>
+			<p>{props.study.design}</p>
+			<p class="solution">{props.study.result}</p>
+			<details class="experiment">
+				<summary>{props.study.simulation} · Simulation</summary>
+				<Walkthrough study={props.study} />
+			</details>
+			<Show when={props.study.tracking}>
+				<h2>Keeping pickup times current</h2>
+				<p>{props.study.tracking}</p>
+			</Show>
+			<Show when={props.study.benchmark}>
+				<h2>Faster event lookups</h2>
+				<p>{props.study.benchmark}</p>
+			</Show>
 			<Show when={props.study.work}>
 				<h2>More of my work</h2>
 				<ul class="study-work">
@@ -56,29 +72,6 @@ export default function CaseStudy(props) {
 					</For>
 				</ul>
 			</Show>
-			<h2>How it works</h2>
-			<p>{props.study.design}</p>
-			<h2>What I changed</h2>
-			<p>{props.study.result}</p>
-			<Show when={props.study.benchmark}>
-				<h2>Event query performance</h2>
-				<p>{props.study.benchmark}</p>
-			</Show>
-			<h2>{props.study.screenTitle}</h2>
-			<p>{props.study.screenNote}</p>
-			<figure>
-				<div class="study-images">
-					<For each={props.study.screens}>
-						{(screen) => (
-							<a href={screen.src} target="_blank" rel="noopener noreferrer">
-								<img loading="lazy" src={screen.src} alt={screen.alt} />
-								Open full size ↗
-							</a>
-						)}
-					</For>
-				</div>
-				<figcaption>{props.study.caption}</figcaption>
-			</figure>
 			<footer>
 				<A href="/#projects">← All projects</A>
 				<A href="/contact">Get in touch →</A>

@@ -16,8 +16,10 @@ it('keeps the private conversation and kitchen examples separate from external l
 	async function open(index) {
 		const card = screen.getAllByRole('article')[index];
 		fireEvent.click(within(card).getByText('Engineering case study'));
-		expect(await screen.findByText(/Fictional data/)).toBeVisible();
-		return screen.getByRole('article');
+		expect(await screen.findByText(/Screenshots from a local build/)).toBeVisible();
+		fireEvent.click(screen.getByText(/· Simulation$/));
+		expect(screen.getByText(/Interactive simulation · Fictional data/)).toBeVisible();
+		return screen.getByRole('figure');
 	}
 	const community = await open(0);
 	fireEvent.click(within(community).getByRole('button', { name: 'Check access' }));

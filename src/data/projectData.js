@@ -1,6 +1,12 @@
-import kitchen from '../assets/projects/kitchen-demo.webp';
-import light from '../assets/projects/club-light.png';
-import dark from '../assets/projects/club-dark.png';
+import rsvp from '../assets/projects/club-rsvp.webp';
+import filters from '../assets/projects/club-filters.webp';
+import mentors from '../assets/projects/club-mentors.webp';
+import chat from '../assets/projects/club-chat.webp';
+import events from '../assets/projects/club-events.webp';
+import menu from '../assets/projects/deli-menu.webp';
+import cart from '../assets/projects/deli-cart.webp';
+import kitchen from '../assets/projects/deli-kitchen.webp';
+import ready from '../assets/projects/deli-ready.webp';
 import semiGames from '../assets/projects/semi-addicting-games.webp';
 
 // `link` is the main destination (a live site or a demo video) and `linkLabel`
@@ -19,8 +25,43 @@ const projectData = [
 		tech: ['React', 'TypeScript', 'Supabase', 'Capacitor'],
 		study: {
 			slug: 'the-sci-club',
-			title: 'Who can read a conversation?',
-			role: 'I’m the top contributor by commit count on The SCI Club. I’ve worked on everything from finding a mentor to keeping conversations private and delivering notifications on iOS and Android.',
+			title: 'Finding a first wheelchair tennis clinic',
+			role: 'The SCI Club connects 100+ members through events, mentoring and chat. I’m the project’s top contributor by commit count. My work spans mentor search, private messaging and mobile notifications.',
+			preview: [events, chat],
+			screens: [
+				{
+					label: 'Events',
+					title: 'Find a local event',
+					src: events,
+					alt: 'The Events list shows a wheelchair tennis clinic in Oakland with seven people going and an RSVP button.',
+					text: 'A member spots a wheelchair tennis clinic in Oakland. Before they RSVP, they want to know if they need their own sports chair.',
+				},
+				{
+					label: 'Mentors',
+					title: 'Find someone to ask',
+					src: mentors,
+					alt: 'The Mentors view lists five results with Ari Demo in Oakland first.',
+					text: 'The member switches to Mentors in the peer directory and finds Ari in Oakland. The distance filter helps narrow the list to people nearby.',
+					extra: filters,
+					extraLabel: 'View peer filters ↗',
+				},
+				{
+					label: 'Chat',
+					title: 'Ask about equipment',
+					src: chat,
+					alt: 'Ari Demo replies in a direct chat that the clinic has loaner chairs.',
+					text: 'The member asks Ari privately about borrowing a sports chair. Ari confirms the clinic has loaners. Other members can find Ari without seeing this conversation.',
+				},
+				{
+					label: 'RSVP',
+					title: 'Join the clinic',
+					src: rsvp,
+					alt: 'The wheelchair tennis clinic appears under You’re going, above other upcoming events.',
+					text: 'After the member selects Going, the clinic moves to the top of Events. The count goes from seven to eight, and the time and location stay visible.',
+				},
+			],
+			simulation: 'Try the chat permission check',
+			designTitle: 'Keeping direct messages private',
 			work: [
 				[
 					'Members',
@@ -34,18 +75,6 @@ const projectData = [
 				],
 				['Performance', 'I batched RSVP lookups and reused event data across cards on the home screen.', 'eab1c023'],
 			],
-			screenTitle: 'Reading the app on a phone',
-			screenNote:
-				'Members can change text size, contrast and tap targets. With larger text, the appearance controls wrap onto a second line.',
-
-			screens: [
-				{
-					src: light,
-					alt: 'Display settings in light mode with normal text and controls for contrast and link underlines.',
-				},
-				{ src: dark, alt: 'The same screen with dark mode and large text selected. The appearance options wrap to fit.' },
-			],
-			caption: 'Test account · Normal text in light mode and large text in dark mode',
 			result:
 				'I changed nine chat read rules to check membership once per query instead of once per row. Across 19 test users and 31 tables and functions, the same rows stayed visible before and after the change.',
 			benchmark:
@@ -56,8 +85,6 @@ const projectData = [
 				{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.thesciclub.app' },
 				{ label: 'Query measurement', href: 'https://github.com/Alfredx48/TheSciClub/commit/951239b9' },
 			],
-			challenge:
-				'Members need to discover peers without exposing their conversations to everyone in the community. An invitation controls entry, but access still depends on which conversation a member belongs to.',
 			steps: [
 				{
 					label: 'Discover',
@@ -78,7 +105,7 @@ const projectData = [
 				},
 			],
 			design:
-				'PostgreSQL row-level security checks access at the database, so hiding a conversation in React is not the privacy boundary. A member outside a conversation should receive none of its messages, even if they know its ID.',
+				'The directory helps people find each other. For messages, PostgreSQL checks that the reader belongs to the conversation, even when they request a thread directly by ID.',
 		},
 	},
 	{
@@ -94,24 +121,47 @@ const projectData = [
 		tech: ['React', 'Ruby on Rails', 'PostgreSQL', 'Stripe'],
 		study: {
 			slug: 'mardinis',
-			title: 'When should the kitchen start cooking?',
-			role: 'I built the ordering system for my family’s deli. My work included handling slow Stripe responses and keeping pickup times current.',
-			screenTitle: 'From checkout to the kitchen',
-			screenNote:
-				'Staff can see what’s being made, open a ticket and add preparation time. A customer returning to the tracking page gets an immediate status check.',
-
+			title: 'Two sandwiches, from order to pickup',
+			role: 'I built online ordering for my family’s deli. Customers order on their phones, the kitchen works from a live ticket board, and both sides see when an order is ready.',
+			preview: [kitchen],
 			screens: [
 				{
+					label: 'Menu',
+					title: 'Choose lunch',
+					src: menu,
+					alt: 'Mobile pickup menu showing the estimated wait, category links and falafel sandwich.',
+					text: 'A customer checks the 15-minute pickup estimate and picks a falafel sandwich from the menu.',
+				},
+				{
+					label: 'Order',
+					title: 'Keep the sauce on the side',
+					src: cart,
+					alt: 'The sandwich order has a quantity of two, a $16 subtotal and the note “Sauce on the side”.',
+					text: 'The customer orders two sandwiches, adds a kitchen note and pays online. Rails recalculates the price from the menu before charging the card.',
+				},
+				{
+					label: 'Kitchen',
+					title: 'Prepare ticket #101',
 					src: kitchen,
-					alt: 'The kitchen screen shows two orders in preparation, one ready for pickup and a selected paid ticket.',
+					wide: true,
+					alt: 'Paid ticket #101 shows two falafel sandwiches, the sauce request, time controls and a Ready button.',
+					text: 'Staff see the payment status and the exact request on the ticket. They can add time if the kitchen is busy or tap Ready when the food is packed.',
+				},
+				{
+					label: 'Pickup',
+					title: 'Know when to walk in',
+					src: ready,
+					alt: 'The order tracker for #101 highlights Ready and shows both sandwiches and the original note.',
+					text: 'The customer sees Ready on the same order, with the instructions and payment confirmed. Staff can match the order number at the counter.',
 				},
 			],
-			caption: 'Kitchen board · Local build with fictional orders',
+			tracking:
+				'I cut the refresh interval on the active tracking page from 15 seconds to 5. When a customer reopens the page, it checks immediately so they can see a changed pickup time.',
+			simulation: 'Compare online payment with paying at pickup',
+			designTitle: 'When to send a ticket to the kitchen',
 			release: 'Kitchen screen live since September 27, 2026',
 			result:
-				'I added timeouts to Stripe calls after stalled lookups occupied all three server threads in a load test. The tracking page retries on its next poll. If the webhook cannot verify payment, it returns a temporary error so Stripe can retry.',
-			challenge:
-				'A customer can pay online or at pickup. The kitchen needs to know when a card order is paid, even if the customer closes the checkout screen.',
+				'In a load test, slow Stripe requests tied up all three server threads. I added timeouts so the server could keep handling orders. If payment verification times out, the webhook returns a temporary error and Stripe can retry.',
 			steps: [
 				{
 					label: 'Cart',
@@ -133,7 +183,7 @@ const projectData = [
 				},
 			],
 			design:
-				'Rails prices the cart from the menu in PostgreSQL. Pay-at-counter orders go straight to the kitchen. For card orders, the server verifies the full payment before releasing the ticket. I shortened the active tracking refresh interval from 15 seconds to 5 so customers see kitchen updates sooner.',
+				'A customer can close the browser right after paying. I made the Rails server verify the full amount with Stripe before sending a card order to the kitchen. Orders marked for payment at pickup go straight through.',
 		},
 	},
 	{
