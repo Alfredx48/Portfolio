@@ -132,3 +132,15 @@
 	color: var(--text-muted);
 	font-style: italic;
 }
+
+.logo {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 1.3rem;
+	font-weight: 800;
+	letter-spacing: -.08em;
+	background: var(--bg-sunken);
+	border: 1px solid var(--border);
+}
+.logo span { color: var(--accent); }

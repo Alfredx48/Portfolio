@@ -5,7 +5,11 @@ import projectData from '../../data/projectData';
 function ProjectCard(props) {
 	return (
 		<article class="card project-card">
-			<img class="project-image" src={props.project.image} alt="" loading="lazy" width="480" height="250" />
+			<div class="project-art" aria-hidden="true">
+				<For each={props.project.study?.screens ?? [{ src: props.project.image }]}>
+					{(screen) => <img src={screen.src} alt="" />}
+				</For>
+			</div>
 			<div class="project-body">
 				<h3 class="card-title">
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
@@ -20,6 +24,18 @@ function ProjectCard(props) {
 					<For each={props.project.tech}>{(tech) => <li class="chip">{tech}</li>}</For>
 				</ul>
 				<div class="card-links">
+					<Show when={props.project.study}>
+						{(study) => (
+							<A
+								class="study-link"
+								aria-label={'Engineering case study for ' + props.project.name}
+								href={'/projects/' + study().slug}
+							>
+								Engineering case study
+							</A>
+						)}
+					</Show>
+
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
 						{props.project.linkLabel}
 					</a>
@@ -30,13 +46,6 @@ function ProjectCard(props) {
 					</Show>
 				</div>
 			</div>
-			<Show when={props.project.study}>
-				{(study) => (
-					<A class="study-link" href={'/projects/' + study().slug}>
-						Engineering case study
-					</A>
-				)}
-			</Show>
 		</article>
 	);
 }

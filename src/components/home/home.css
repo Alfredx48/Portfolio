@@ -1,120 +1,3 @@
-/* ---------- Layout: sticky intro on the left, scrolling content on the right ---------- */
-.home {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-	gap: 4rem;
-	max-width: 1180px;
-	margin: 0 auto;
-	padding: 0 3rem;
-}
-
-.intro {
-	position: sticky;
-	top: 0;
-	height: 100vh;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	padding: 6rem 0 3rem;
-}
-
-.content {
-	padding: 6rem 0 3rem;
-}
-
-/* ---------- Intro ---------- */
-.intro-name {
-	font-size: clamp(2.5rem, 4.5vw, 3.25rem);
-	font-weight: 700;
-	line-height: 1.05;
-	letter-spacing: -0.03em;
-}
-
-.intro-title {
-	margin-top: 0.75rem;
-	font-size: 1.35rem;
-	font-weight: 600;
-	letter-spacing: -0.01em;
-}
-
-.role-focus { margin-top: .25rem; color: var(--accent); font-weight: 500; }
-
-.intro-tagline {
-	max-width: 22rem;
-	margin-top: 1rem;
-	color: var(--text-muted);
-}
-
-.section-nav {
-	margin-top: 2.5rem;
-}
-
-.section-nav a {
-	display: inline-flex;
-	align-items: center;
-	gap: 1rem;
-	padding: 0.45rem 0;
-	color: var(--text-muted);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	transition: color 0.2s;
-}
-
-.nav-line {
-	display: inline-block;
-	width: 2rem;
-	height: 1px;
-	background: currentColor;
-	transition: width 0.2s;
-}
-
-.section-nav a:hover,
-.section-nav a.active {
-	color: var(--text);
-}
-
-.section-nav a:hover .nav-line,
-.section-nav a.active .nav-line {
-	width: 4rem;
-}
-
-.intro-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.75rem 1.25rem;
-	margin-top: 2rem;
-}
-
-.palette-hint {
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--text-muted);
-	font-size: 0.85rem;
-}
-
-.palette-hint:hover {
-	color: var(--text);
-}
-
-.palette-hint kbd {
-	margin: 0 0.15rem;
-}
-
-/* ---------- Hidden game links, revealed by the cursor (or finger) spotlight ---------- */
-.secret-links {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: flex-start;
-	gap: 1.25rem;
-	padding: 1.5rem 0 1.5rem 7rem;
-}
-
 .secret-link {
 	color: transparent;
 	font-weight: 500;
@@ -140,12 +23,12 @@
 	top: 0;
 	left: 0;
 	z-index: -1;
-	height: 22vmax;
+	height: 32vmax;
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: linear-gradient(var(--blob-from), var(--blob-to));
-	opacity: 0.4;
-	filter: blur(1.5vmax);
+	opacity: 0.12;
+	filter: blur(6vmax);
 	pointer-events: none;
 	/* `translate`, not `transform`, so the spin below rotates the blob in place
 	   instead of swinging its position around */
@@ -174,7 +57,9 @@
 .socials a {
 	display: block;
 	opacity: 0.85;
-	transition: opacity 0.2s, transform 0.2s;
+	transition:
+		opacity 0.2s,
+		transform 0.2s;
 }
 
 .socials a:hover {
@@ -190,8 +75,8 @@
 
 /* ---------- Content sections ---------- */
 .section {
-	margin-bottom: 6rem;
-	scroll-margin-top: 6rem;
+	margin-bottom: 4rem;
+	scroll-margin-top: 1.5rem;
 }
 
 .section > p {
@@ -227,7 +112,10 @@
 	padding: 1.25rem;
 	border: 1px solid transparent;
 	border-radius: var(--radius);
-	transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+	transition:
+		background-color 0.2s,
+		border-color 0.2s,
+		opacity 0.2s;
 }
 
 .card:hover,
@@ -263,23 +151,6 @@
 
 .card:hover .arrow {
 	transform: translate(2px, -2px);
-}
-
-.project-card {
-	grid-template-columns: 9rem 1fr;
-	gap: 1.25rem;
-	align-items: start;
-}
-
-.project-image {
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	object-position: top;
-	margin-top: 0.25rem;
-	border: 2px solid var(--border);
-	border-radius: 6px;
 }
 
 .project-body p {
@@ -356,106 +227,298 @@
 	letter-spacing: 0.06em;
 }
 
-/* Short desktop screens: drop the section nav so the intro still fits */
-@media (min-width: 1025px) and (max-height: 760px) {
-	.section-nav {
-		display: none;
-	}
+body:has(.home),
+body:has(.study) {
+	--bg-sunken: #101f31;
+	--text: #f3f5f9;
+	--text-muted: #b7c6d7;
+	--accent: #77ebce;
+	background: radial-gradient(ellipse 70% 560px at 18% 0%, #15394980, transparent), #0b1626;
+	isolation: isolate;
 }
-
-/* ---------- Tablet and phone: single column, no spotlight ---------- */
-@media (max-width: 1024px) {
-	.home {
-		display: block;
-		max-width: 680px;
-		padding: 0 1.25rem;
-	}
-
-	.intro {
-		position: static;
-		height: auto;
-		padding: 5.5rem 0 2rem;
-	}
-
+body:has(.home) .trophy-button,
+body:has(.study) .trophy-button {
+	display: none;
+}
+.home {
+	width: min(1140px, 100% - 5rem);
+	margin: auto;
+	padding-bottom: 3rem;
+}
+body:has(.home) .logo-link {
+	left: max(2.5rem, 50% - 570px);
+	top: 1.25rem;
+}
+body:has(.home) .logo {
+	width: 2.75rem;
+	height: 2.75rem;
+}
+.topbar,
+.section-nav,
+.intro-actions,
+.secret-links {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+}
+.topbar {
+	min-height: 5.25rem;
+	padding-left: 5rem;
+	border-bottom: 1px solid var(--border);
+}
+.section-nav {
+	font-size: 0.92rem;
+	font-weight: 550;
+}
+.section-nav a:hover,
+.section-nav a[aria-current],
+.home .intro-actions a:hover:not(.btn) {
+	color: var(--accent);
+}
+.secret-links {
+	flex: 1;
+	justify-content: center;
+	font-size: 0.85rem;
+}
+.palette-hint {
+	border: none;
+	background: none;
+	color: var(--text-muted);
+}
+.socials {
+	gap: 1rem;
+}
+.socials img {
+	width: 25px;
+	height: 25px;
+}
+.intro-main {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 2rem;
+	align-items: center;
+	padding: 3.5rem 0;
+}
+.eyebrow,
+.section-heading {
+	font-size: 0.77rem;
+	font-weight: 700;
+	color: var(--accent);
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+}
+.intro-name {
+	font-size: clamp(2.5rem, 5.45vw, 4.5rem);
+	line-height: 1.1;
+	letter-spacing: -0.065em;
+	margin: 0.45rem 0 0.8rem;
+}
+.role-focus {
+	color: var(--text-muted);
+}
+.intro-tagline {
+	font-size: 1.18rem;
+	line-height: 1.5;
+	max-width: 40ch;
+}
+.intro-actions {
+	margin-top: 1.25rem;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+.intro-actions .btn,
+.study-link {
+	background: var(--accent);
+	color: #0b2230;
+	font-weight: 650;
+}
+.intro-actions .btn:hover,
+.study-link:hover {
+	background: #affde7;
+}
+.section-heading {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+.section-heading::after {
+	content: '';
+	height: 1px;
+	flex: 1;
+	background: var(--border);
+}
+.home .card-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+	align-items: start;
+}
+.home .project-card {
+	background: #142438;
+	padding: 0;
+	border-color: var(--border);
+	border-radius: 1.15rem;
+	overflow: hidden;
+}
+.project-art {
+	display: flex;
+	justify-content: center;
+	overflow: hidden;
+	height: clamp(175px, 16vw, 220px);
+	background: linear-gradient(125deg, #379687, #194e59);
+	gap: 5%;
+	padding-top: 1.6rem;
+}
+.project-art img {
+	width: 78%;
+	object-fit: cover;
+	object-position: top;
+	border: 5px solid #101b29;
+	border-bottom: 0;
+	border-radius: 12px 12px 0 0;
+	box-shadow: 0 12px 30px #0c14274d;
+}
+.project-art img:not(:only-child) {
+	width: 32%;
+	border-radius: 20px 20px 0 0;
+}
+.project-art img + img {
+	margin-top: 1.5rem;
+}
+.project-card:nth-child(2) .project-art {
+	background: linear-gradient(115deg, #a8543c, #eead6b);
+}
+.project-card:last-child {
+	grid-column: 1/-1;
+	grid-template-columns: 0.8fr 1.2fr;
+}
+.project-card:last-child .project-art {
+	background: linear-gradient(120deg, #554480, #a28be2);
+	height: 100%;
+	align-items: center;
+	padding: 1.5rem;
+}
+.project-card:last-child img {
+	width: 100%;
+	border: 0;
+	border-radius: 8px;
+}
+.project-body {
+	padding: 1.5rem;
+}
+.project-body h3 {
+	font-size: 1.55rem;
+	letter-spacing: -0.035em;
+}
+.card-links {
+	align-items: center;
+	flex-wrap: wrap;
+}
+.card-links .study-link {
+	color: #0b2230;
+	padding: 0.7rem 1rem;
+	border-radius: 0.5rem;
+}
+.card-links .study-link::after {
+	content: ' →';
+}
+#about p {
+	max-width: 70ch;
+	font-size: 1.1rem;
+}
+#playground .card-list {
+	margin-top: 1rem;
+}
+.game-card[href='/neon-ricochet'] {
+	border-color: #6de0ec70;
+	background: var(--bg-sunken);
+}
+@media (max-width: 960px) {
+	.secret-links,
 	.palette-hint {
 		display: none;
 	}
-
-	.secret-links {
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-		padding: 2.5rem 0;
+	.topbar {
+		justify-content: space-between;
 	}
-
-	.content {
-		padding-top: 1rem;
+	.intro-main {
+		padding: 2.4rem 0;
 	}
-
-	.section {
-		margin-bottom: 4rem;
-	}
-
-	/* Section labels stick to the top while their section scrolls by */
-	.section-heading {
-		position: sticky;
-		top: 0;
-		z-index: 2;
-		margin: 0 -1.25rem 1rem;
-		padding: 1rem 1.25rem;
-		background: rgba(38, 47, 67, 0.85);
-		backdrop-filter: blur(8px);
-	}
-
-	.card {
-		padding: 1rem 0;
-	}
-
-	.card:hover,
-	.card:focus-within {
-		background: none;
-		border-color: transparent;
-		box-shadow: none;
+	.intro-tagline {
+		font-size: 1rem;
 	}
 }
-
-@media (max-width: 560px) {
-	.project-card {
+@media (max-width: 760px) {
+	.home {
+		width: min(100% - 2.25rem, 36rem);
+	}
+	body:has(.home) .logo-link {
+		left: max(1.125rem, 50% - 18rem);
+		top: 0.9rem;
+	}
+	.topbar {
+		min-height: 4.5rem;
+		padding-left: 3.7rem;
+		gap: 0.5rem;
+	}
+	.section-nav {
+		font-size: 0.8rem;
+		gap: 0.8rem;
+	}
+	.socials {
+		gap: 0.6rem;
+	}
+	.socials img {
+		width: 21px;
+		height: 21px;
+	}
+	.intro-main,
+	.home .card-list,
+	.project-card:last-child {
 		grid-template-columns: 1fr;
 	}
-
-	.project-image { display: none; }
+	.intro-main {
+		padding: 2rem 0;
+		gap: 1rem;
+	}
+	.intro-name {
+		font-size: clamp(2.2rem, 10vw, 3.3rem);
+	}
+	.role-focus {
+		font-size: 0.87rem;
+	}
+	.intro-actions {
+		font-size: 0.88rem;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.intro-actions .btn {
+		padding: 0.7rem 1rem;
+	}
+	.project-body {
+		padding: 1.1rem;
+	}
+	.card-links {
+		gap: 0.85rem;
+	}
+	.game-card {
+		padding: 0.6rem 0;
+	}
 }
-
-/* ---------- Touch screens: no cursor, so no blob and no hidden links ----------
-   People on phones scroll past or tap quickly, so a touch-driven reveal was either
-   missed or got in the way. The games are listed in Playground instead. */
+@media (max-width: 365px) {
+	.section-nav {
+		font-size: 0.73rem;
+		gap: 0.55rem;
+	}
+	.topbar .socials {
+		gap: 0.4rem;
+	}
+}
 @media (hover: none) {
 	.blob,
 	.secret-links,
 	.hover-only {
 		display: none;
 	}
-
-	/* The hidden links' strip used to provide this gap */
-	.socials {
-		margin-top: 2.5rem;
-	}
-}
-
-.game-card[href='/neon-ricochet'] { border-color: #6de0ec70; background: linear-gradient(115deg, #6de0ec0d, #b994ff0d), var(--bg-sunken); }
-.game-card[href='/neon-ricochet'] .game-icon { color: #6de0ec; }
-
-body:has(.home) .trophy-button { display: none; }
-.intro-actions a:not(.btn) { color: var(--accent); font-weight: 600; padding: .65rem 0; }
-.intro-actions a:hover { text-decoration: underline; }
-.palette-hint { margin-top: 1rem; }
-@media (max-width: 1024px) {
-	.intro { padding-bottom: .5rem; }
-	.intro-actions { margin-top: 1rem; gap: .25rem .9rem; font-size: .875rem; }
-	.intro-actions .btn { padding: .7rem .85rem; }
-	.section-nav { display: block; margin-top: 1rem; }
-	.section-nav ul { display: flex; gap: 1.1rem; flex-wrap: wrap; }
-	.nav-line, .section-nav li:first-child { display: none; }
-	.intro .socials { margin-top: 1rem; }
 }
