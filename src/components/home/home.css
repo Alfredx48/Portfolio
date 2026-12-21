@@ -430,10 +430,6 @@ body:has(.home) .logo {
 #playground .card-list {
 	margin-top: 1rem;
 }
-.game-card[href='/neon-ricochet'] {
-	border-color: #6de0ec70;
-	background: var(--bg-sunken);
-}
 @media (max-width: 960px) {
 	.secret-links,
 	.palette-hint {
