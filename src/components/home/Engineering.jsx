@@ -23,8 +23,9 @@ function ChatPolicy(props) {
 				row-level security (RLS) enforces that boundary even when someone requests a thread directly by ID.
 			</p>
 			<p>
-				Loading a long thread repeated the same membership check for every message. I changed nine read policies to fetch the
-				reader’s permitted thread or room IDs once per policy per query.
+				Loading a long thread repeated the same membership check for every message. I changed eight read policies to fetch
+				the reader’s permitted thread or room IDs once per policy per query. A ninth policy checks membership and
+				administrator status once per query when listing rooms.
 			</p>
 			<figure class="policy">
 				<figcaption>Message policy · membership condition only</figcaption>
@@ -86,7 +87,8 @@ Stripe.max_network_retries = 0`}</code>
 			</p>
 			<p>
 				A separate 30-minute load test finished with zero 5xx errors and zero restarts. The original stall didn’t recur, so
-				that run alone couldn’t confirm the timeout fix.
+				that run alone couldn’t confirm the timeout fix. Three simultaneous stalls can still occupy all three threads long
+				enough to miss the five-second health check.
 			</p>
 			<h2>How one payment becomes one ticket</h2>
 			<p>
@@ -94,6 +96,20 @@ Stripe.max_network_retries = 0`}</code>
 				the current payment status, order reference, currency and amount with Stripe. Both paths lock the same order row
 				before marking it paid. If the other request already did that, the second one exits without placing the order again.
 			</p>
+			<figure class="policy">
+				<figcaption>Rails order model · payment confirmation under a row lock</figcaption>
+				<pre>
+					<code>{`def mark_paid!(payment_intent_id)
+  with_lock do
+    return self unless payment_status == "unpaid"
+
+    update!(payment_status: "paid", payment_intent_id: payment_intent_id)
+    mark_placed! unless placed?
+  end
+  self
+end`}</code>
+				</pre>
+			</figure>
 			<figure class="payment-paths">
 				<figcaption>Rails checks the menu price before routing the order</figcaption>
 				<dl>

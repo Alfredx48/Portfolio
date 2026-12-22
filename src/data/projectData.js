@@ -117,7 +117,7 @@ const projectData = [
 	{
 		name: "Mardini's Deli Cafe",
 		metrics: [
-			['10 s lookup', 'simulated Stripe stall'],
+			['32.5 → 10 s', 'lookup in simulated Stripe stall'],
 			['Group orders', 'one link, one checkout'],
 		],
 		link: 'https://mardinismenlopark.com',
@@ -129,7 +129,7 @@ const projectData = [
 			slug: 'mardinis',
 			title: 'Two sandwiches, from order to pickup',
 			role: 'I built the ordering system for my family’s deli. The kitchen needs to know when to start cooking, even if a customer closes the browser right after paying.',
-			ai: 'I used AI to help review payment security. The Rails tests check that forged Stripe webhooks are rejected, a payment for the wrong amount leaves the order unpaid, and a repeated webhook can’t send a second ticket to the kitchen.',
+			ai: 'I used AI to help review payment security. One risk in the audit was that a repeated payment confirmation could change a refunded order back to paid. I limited that transition to unpaid orders. The regression test sends the same webhook again, checks that the placement time stays the same, then repeats it after a refund and checks that the refund still stands.',
 			preview: [kitchen],
 			groupOrdering: {
 				src: group,
