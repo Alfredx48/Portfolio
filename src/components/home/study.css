@@ -254,3 +254,17 @@
 		grid-auto-columns: auto;
 	}
 }
+.study .tour-jump {
+	display: inline-block;
+	margin-top: 1rem;
+	font-weight: 600;
+}
+#product-tour {
+	scroll-margin-top: 2rem;
+}
+.policy pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	line-height: 1.7;
+	margin-bottom: 0;
+}

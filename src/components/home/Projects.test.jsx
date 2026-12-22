@@ -19,9 +19,17 @@ it('keeps the private conversation and kitchen examples separate from external l
 		expect(await screen.findByText(/Screenshots from a local build/)).toBeVisible();
 		expect(screen.getByLabelText('Technologies')).toBeVisible();
 		expect(screen.queryByText(/Interactive simulation/)).not.toBeInTheDocument();
+		const decisions = screen.getByRole('region', { name: 'Engineering decisions' });
+		const tour = screen.getByRole('region', { name: 'Product walkthrough' });
+		expect(decisions.compareDocumentPosition(tour) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		const jump = screen.getByRole('link', { name: /Jump to app screenshots/ });
+		expect(document.querySelector(jump.hash)).toBeVisible();
 		return screen.getByRole('article');
 	}
 	const community = await open(0);
+	for (const link of within(community).getByRole('region', { name: 'Engineering decisions' }).querySelectorAll('a')) {
+		expect(link.textContent).not.toContain('↗');
+	}
 	fireEvent.click(within(community).getByRole('button', { name: 'Chat' }));
 	expect(within(community).getByText(/without seeing this conversation/)).toBeVisible();
 	expect(within(community).getByText(/Only participants/)).toBeVisible();

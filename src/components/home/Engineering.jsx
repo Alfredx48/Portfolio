@@ -6,7 +6,7 @@ function EvidenceLinks(props) {
 			<For each={props.links}>
 				{([label, hash]) => (
 					<a href={props.source + '/commit/' + hash} target="_blank" rel="noopener noreferrer">
-						{label} ↗
+						{label}
 					</a>
 				)}
 			</For>
@@ -34,12 +34,18 @@ function ChatPolicy(props) {
 				<code>thread_id = any ((select public.my_thread_ids())::uuid[])</code>
 			</figure>
 			<p>
+				The old function took each message’s thread ID as input. The new subquery depends only on the reader. PostgreSQL can
+				run it once as an InitPlan and reuse the result. Each row still needs a comparison against the list, so the number of
+				threads a reader belongs to matters.
+			</p>
+			<p>
 				The blocked-author check stayed in place. Across 19 test users and 31 tables and functions, each user saw the same
 				rows before and after. A deliberately overpermissive version that returned every thread failed that comparison.
 			</p>
 			<p>
 				Locally, reading a 1,000-message thread took <strong>0.4 ms instead of 54 ms</strong>. The conversation list went
-				from 97 ms to 2 ms. One smaller query for reactions went from 1.6 ms to 1.8 ms.
+				from 97 ms to 2 ms. One smaller query for reactions went from 1.6 ms to 1.8 ms. The policy changes shipped after
+				these local measurements.
 			</p>
 			<EvidenceLinks
 				source={props.source}
@@ -61,8 +67,32 @@ function Payments(props) {
 				health check failed, the server restarted and the site returned 502 errors for roughly three minutes.
 			</p>
 			<p>
-				I set a 3-second connection timeout and 5-second read and write timeouts. I also disabled automatic retries in the
-				Stripe library. A slow response can now leave an order pending, so the app needs a safe way to check again.
+				I tested against a server that accepted connections but never replied. My first configuration still waited 32.5
+				seconds. Ruby’s Net::HTTP was retrying GET requests in addition to Stripe’s own retries. I disabled the Stripe
+				library retries and shortened the timeouts.
+			</p>
+			<figure class="policy">
+				<figcaption>Rails initializer · Stripe client settings, in seconds</figcaption>
+				<pre>
+					<code>{`Stripe.open_timeout = 3
+Stripe.read_timeout = 5
+Stripe.write_timeout = 5
+Stripe.max_network_retries = 0`}</code>
+				</pre>
+			</figure>
+			<p>
+				In that controlled test, <strong>lookups stopped after 10.0 seconds and creates after 5.0 seconds</strong>. The GET
+				retried once. The POST did not. Those are observed times for a silent server, not limits on every request.
+			</p>
+			<p>
+				A separate 30-minute load test finished with zero 5xx errors and zero restarts. The original stall didn’t recur, so
+				that run alone couldn’t confirm the timeout fix.
+			</p>
+			<h2>How one payment becomes one ticket</h2>
+			<p>
+				The browser and a signed Stripe webhook can both confirm payment. Rails verifies the webhook signature, then checks
+				the current payment status, order reference, currency and amount with Stripe. Both paths lock the same order row
+				before marking it paid. If the other request already did that, the second one exits without placing the order again.
 			</p>
 			<figure class="payment-paths">
 				<figcaption>Rails checks the menu price before routing the order</figcaption>
@@ -70,7 +100,10 @@ function Payments(props) {
 					<dt>Pay at pickup</dt>
 					<dd>Send the ticket to the kitchen. Staff collect payment at pickup.</dd>
 					<dt>Card pending</dt>
-					<dd>Keep the ticket off the board. The tracking page checks again on the next poll.</dd>
+					<dd>
+						Keep the ticket off the board. The visible page polls every 4 seconds. Rails uses a 10-second cache entry per
+						order to limit those polls’ Stripe lookups.
+					</dd>
 					<dt>Stripe times out</dt>
 					<dd>Return HTTP 503 from the webhook so Stripe retries, even if the customer closed the page.</dd>
 					<dt>Card confirmed</dt>
@@ -81,6 +114,13 @@ function Payments(props) {
 				The Rails request tests simulate a Stripe timeout. They check that customers can still open the order page, the order
 				stays unpaid after a failed confirmation, and the webhook returns 503 for a retry.
 			</p>
+			<figure class="policy">
+				<figcaption>RSpec · assertions after a webhook lookup times out</figcaption>
+				<pre>
+					<code>{`expect(response).to have_http_status(:service_unavailable)
+expect(order.reload.payment_status).to eq("unpaid")`}</code>
+				</pre>
+			</figure>
 			<h2>Keeping pickup times current</h2>
 			<p>{props.study.tracking}</p>
 			<h2>One ticket for the whole group</h2>

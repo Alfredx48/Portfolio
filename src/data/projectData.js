@@ -30,7 +30,7 @@ const projectData = [
 			slug: 'the-sci-club',
 			title: 'Finding a first wheelchair tennis clinic',
 			role: 'I built private messaging, worked on peer discovery and set up mobile releases for a spinal cord injury community. I’m the top contributor by commit count.',
-			ai: 'I used Claude to help group recurring events. Each occurrence had its own URL and dates could shift, so we matched titles within each feed. Checking the results against the calendar caught cases where similar titles described different activities.',
+			ai: 'I used Claude to help group recurring events. Each occurrence had its own URL, so we tried matching similar titles. Checking the groups against the calendar exposed false matches. We kept each series tied to its original title and matched within a single feed so different organizations could run events with the same name.',
 			aiCommit: '6ed6f5e6',
 			preview: [homeFeed, events],
 			screens: [
@@ -100,7 +100,7 @@ const projectData = [
 				},
 				{
 					title: 'Reducing repeated event lookups',
-					text: 'I batched RSVP lookups on Home. Separately, I moved four permission helpers to PL/pgSQL so PostgreSQL could reuse their query plans across private events. On the test system, one member’s event list query fell from 364 ms to 47 ms. The access tests returned the same results.',
+					text: 'I batched RSVP lookups on Home. Separately, the event list called four SQL permission helpers inside another function. PostgreSQL kept planning them again for each private event. I switched the helpers to PL/pgSQL so their statements could reuse cached plans. On the test system, one member’s event list query fell from 364 ms to 47 ms. The access tests returned the same results.',
 					links: [
 						['Home feed', 'eab1c023'],
 						['Query and access tests', '951239b9'],
@@ -117,7 +117,7 @@ const projectData = [
 	{
 		name: "Mardini's Deli Cafe",
 		metrics: [
-			['Card orders', 'verified before prep'],
+			['10 s lookup', 'simulated Stripe stall'],
 			['Group orders', 'one link, one checkout'],
 		],
 		link: 'https://mardinismenlopark.com',
@@ -129,7 +129,7 @@ const projectData = [
 			slug: 'mardinis',
 			title: 'Two sandwiches, from order to pickup',
 			role: 'I built the ordering system for my family’s deli. The kitchen needs to know when to start cooking, even if a customer closes the browser right after paying.',
-			ai: 'I used Claude to help fix a layout problem on the order cards. Long totals could spill outside the card. I let the details wrap while keeping the pickup date and time together so staff can scan them at a glance.',
+			ai: 'I used Claude during development, including on the kitchen board. One example was keeping pickup times readable when a long total forced a card onto two lines. For payment reliability, I checked the behavior directly. The first timeout settings looked short on paper, but a test against a silent server revealed an extra retry in the HTTP client.',
 			preview: [kitchen],
 			groupOrdering: {
 				src: group,
@@ -155,8 +155,8 @@ const projectData = [
 					label: 'Checkout',
 					title: 'Review the pickup time',
 					src: checkout,
-					alt: 'The checkout page shows two sandwiches, the kitchen note and options for immediate or scheduled pickup.',
-					text: 'The customer checks the quantity and pickup estimate, then chooses when to collect the food. For this order they pay online after reviewing the details.',
+					alt: 'The checkout page shows two sandwiches and the kitchen note. ASAP is selected, with an estimated 15-minute wait.',
+					text: 'The customer reviews the order with ASAP selected. The estimated wait is 15 minutes. The next screen shows the kitchen’s view after online payment.',
 				},
 				{
 					label: 'Kitchen',
@@ -174,9 +174,9 @@ const projectData = [
 					text: 'The customer sees Ready on the same order, with the instructions and payment confirmed. Staff can match the order number at the counter.',
 				},
 			],
-			release: 'Online ordering and kitchen operations',
+			release: 'In use at my family’s deli · Live kitchen board',
 			tracking:
-				'I shortened active tracking from 15 seconds to 5 and added an immediate refresh when the customer returns. That triples the scheduled requests per active page. The tracker skips background refreshes while the tab is hidden and stops when the order is complete or cancelled.',
+				'After payment, the visible tracker checks every 5 seconds instead of 15. Polling keeps the order page on ordinary HTTP requests and avoids a persistent connection, at the cost of three times as many scheduled requests. The page pauses in the background, refreshes on return and stops after pickup or cancellation.',
 		},
 	},
 	{

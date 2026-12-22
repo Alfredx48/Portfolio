@@ -40,11 +40,16 @@ export default function CaseStudy(props) {
 						)}
 					</For>
 				</div>
+				<a class="tour-jump" href="#product-tour">
+					Jump to app screenshots ↓
+				</a>
 			</header>
-			<h2>{props.study.title}</h2>
-			<p class="screen-note">Screenshots from a local build · Fictional data</p>
-			<ProductTour screens={props.study.screens} />
 			<Engineering project={props.project} />
+			<h2 id="product-tour" tabIndex="-1">
+				{props.study.title}
+			</h2>
+			<p class="screen-note">Screenshots from a local build · Fictional data and simulated API responses</p>
+			<ProductTour screens={props.study.screens} />
 			<h2>How I used AI</h2>
 			<p>{props.study.ai}</p>
 			<Show when={props.study.aiCommit}>
