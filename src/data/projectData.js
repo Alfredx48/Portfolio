@@ -129,7 +129,7 @@ const projectData = [
 			slug: 'mardinis',
 			title: 'Two sandwiches, from order to pickup',
 			role: 'I built the ordering system for my family’s deli. The kitchen needs to know when to start cooking, even if a customer closes the browser right after paying.',
-			ai: 'I used Claude during development, including on the kitchen board. One example was keeping pickup times readable when a long total forced a card onto two lines. For payment reliability, I checked the behavior directly. The first timeout settings looked short on paper, but a test against a silent server revealed an extra retry in the HTTP client.',
+			ai: 'I used AI to help review payment security. The Rails tests check that forged Stripe webhooks are rejected, a payment for the wrong amount leaves the order unpaid, and a repeated webhook can’t send a second ticket to the kitchen.',
 			preview: [kitchen],
 			groupOrdering: {
 				src: group,
