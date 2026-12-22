@@ -2,7 +2,8 @@ import { A } from '@solidjs/router';
 import { For, onMount, Show } from 'solid-js';
 import './study.css';
 import ProductTour from './ProductTour';
-import Walkthrough from './Walkthrough';
+import Engineering from './Engineering';
+import { ProjectFacts } from './Projects';
 
 export default function CaseStudy(props) {
 	onMount(() => {
@@ -18,6 +19,7 @@ export default function CaseStudy(props) {
 				<h1>{props.project.name}</h1>
 				<p>{props.study.release}</p>
 				<p class="contribution">{props.study.role}</p>
+				<ProjectFacts project={props.project} />
 				<div class="card-links">
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">
 						Live site
@@ -42,39 +44,13 @@ export default function CaseStudy(props) {
 			<h2>{props.study.title}</h2>
 			<p class="screen-note">Screenshots from a local build · Fictional data</p>
 			<ProductTour screens={props.study.screens} />
-			<h2>{props.study.designTitle}</h2>
-			<p>{props.study.design}</p>
-			<p class="solution">{props.study.result}</p>
-			<details class="experiment">
-				<summary>{props.study.simulation} · Simulation</summary>
-				<Walkthrough study={props.study} />
-			</details>
-			<Show when={props.study.tracking}>
-				<h2>Keeping pickup times current</h2>
-				<p>{props.study.tracking}</p>
-			</Show>
-			<Show when={props.study.groupOrdering}>
-				<h2>One ticket for the whole group</h2>
-				<p>{props.study.groupOrdering}</p>
-			</Show>
-			<Show when={props.study.benchmark}>
-				<h2>Faster event lookups</h2>
-				<p>{props.study.benchmark}</p>
-			</Show>
-			<Show when={props.study.work}>
-				<h2>More of my work</h2>
-				<ul class="study-work">
-					<For each={props.study.work}>
-						{([area, summary, commit]) => (
-							<li>
-								<a href={props.project.source + '/commit/' + commit} target="_blank" rel="noopener noreferrer">
-									{area} ↗
-								</a>
-								<p>{summary}</p>
-							</li>
-						)}
-					</For>
-				</ul>
+			<Engineering project={props.project} />
+			<h2>How I used AI</h2>
+			<p>{props.study.ai}</p>
+			<Show when={props.study.aiCommit}>
+				<a href={props.project.source + '/commit/' + props.study.aiCommit} target="_blank" rel="noopener noreferrer">
+					See the matching rules and examples ↗
+				</a>
 			</Show>
 			<footer>
 				<A href="/#projects">← All projects</A>

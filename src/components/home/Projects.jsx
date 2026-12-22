@@ -18,19 +18,7 @@ function ProjectCard(props) {
 					</a>
 				</h3>
 				<p>{props.project.description}</p>
-				<dl class="metrics">
-					<For each={props.project.metrics}>
-						{([value, label]) => (
-							<div>
-								<dt>{label}</dt>
-								<dd>{value}</dd>
-							</div>
-						)}
-					</For>
-				</dl>
-				<ul class="chips" aria-label="Technologies">
-					<For each={props.project.tech}>{(tech) => <li class="chip">{tech}</li>}</For>
-				</ul>
+				<ProjectFacts project={props.project} />
 				<div class="card-links">
 					<Show when={props.project.study}>
 						{(study) => (
@@ -75,3 +63,23 @@ function Projects() {
 }
 
 export default Projects;
+
+export function ProjectFacts(props) {
+	return (
+		<>
+			<dl class="metrics">
+				<For each={props.project.metrics}>
+					{([value, label]) => (
+						<div>
+							<dt>{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					)}
+				</For>
+			</dl>
+			<ul class="chips" aria-label="Technologies">
+				<For each={props.project.tech}>{(tech) => <li class="chip">{tech}</li>}</For>
+			</ul>
+		</>
+	);
+}

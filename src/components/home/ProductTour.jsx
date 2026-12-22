@@ -1,4 +1,4 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, For } from 'solid-js';
 
 export default function ProductTour(props) {
 	const [index, setIndex] = createSignal(0);
@@ -31,11 +31,6 @@ export default function ProductTour(props) {
 					<div aria-live="polite" aria-atomic="true">
 						<h3>{current().title}</h3>
 						<p>{current().text}</p>
-						<Show when={current().extra}>
-							<a href={current().extra} target="_blank" rel="noopener noreferrer">
-								{current().extraLabel}
-							</a>
-						</Show>
 					</div>
 					<button onClick={() => setIndex(next())}>
 						{next() ? 'Next · ' + props.screens[next()].label + ' →' : 'Start over ↺'}

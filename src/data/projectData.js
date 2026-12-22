@@ -4,6 +4,8 @@ import filters from '../assets/projects/club-filters.webp';
 import mentors from '../assets/projects/club-mentors.webp';
 import chat from '../assets/projects/club-chat.webp';
 import events from '../assets/projects/club-events.webp';
+import checkout from '../assets/projects/deli-checkout.webp';
+import group from '../assets/projects/deli-group.webp';
 import menu from '../assets/projects/deli-menu.webp';
 import cart from '../assets/projects/deli-cart.webp';
 import kitchen from '../assets/projects/deli-kitchen.webp';
@@ -17,7 +19,7 @@ const projectData = [
 		name: 'The SCI Club',
 		metrics: [
 			['100+', 'members'],
-			['87% less time', 'events query in testing'],
+			['54 → 0.4 ms', 'local chat query · 1,000 messages'],
 		],
 		link: 'https://thesciclub.com',
 		source: 'https://github.com/Alfredx48/TheSciClub',
@@ -27,7 +29,9 @@ const projectData = [
 		study: {
 			slug: 'the-sci-club',
 			title: 'Finding a first wheelchair tennis clinic',
-			role: 'The SCI Club connects 100+ members through events, mentoring and chat. I’m the project’s top contributor by commit count. My work spans mentor search, private messaging and mobile notifications.',
+			role: 'I built private messaging, worked on peer discovery and set up mobile releases for a spinal cord injury community. I’m the top contributor by commit count.',
+			ai: 'I used Claude to help group recurring events. Each occurrence had its own URL and dates could shift, so we matched titles within each feed. Checking the results against the calendar caught cases where similar titles described different activities.',
+			aiCommit: '6ed6f5e6',
 			preview: [homeFeed, events],
 			screens: [
 				{
@@ -45,13 +49,18 @@ const projectData = [
 					text: 'The Oakland listing shows the time, location and seven people going. Before signing up, the member wants to know whether they need their own sports chair.',
 				},
 				{
+					label: 'Filters',
+					title: 'Look for local advice',
+					src: filters,
+					alt: 'The Peers filter sheet shows six matches and controls for distance, member type, injury level and age.',
+					text: 'The member opens the directory. The filter sheet lets them narrow the search by distance or choose which types of members to include.',
+				},
+				{
 					label: 'Mentors',
-					title: 'Find someone to ask',
+					title: 'Find the person behind the post',
 					src: mentors,
-					alt: 'The Mentors view lists five results with Ari Demo in Oakland first.',
-					text: 'The member finds Ari, the author of the post, in the Mentors list. They can also filter by distance to find other mentors nearby.',
-					extra: filters,
-					extraLabel: 'View peer filters ↗',
+					alt: 'The Mentors tab shows five mentors, including Ari Demo in Oakland.',
+					text: 'Switching from all peers to Mentors narrows the six profiles to five. Ari, who posted about the clinic, is in Oakland.',
 				},
 				{
 					label: 'Chat',
@@ -68,58 +77,47 @@ const projectData = [
 					text: 'After the member selects Going, the clinic moves to the top of Events. The count goes from seven to eight, and the time and location stay visible.',
 				},
 			],
-			simulation: 'Try the chat permission check',
-			designTitle: 'Keeping direct messages private',
 			work: [
-				[
-					'Members',
-					'I built mentor filters, updated onboarding and added accessibility details to event listings.',
-					'c86057c0',
-				],
-				[
-					'Mobile',
-					'I set up iOS and Android release builds and implemented push delivery through Apple and Firebase.',
-					'5e8688ca',
-				],
-				['Performance', 'I batched RSVP lookups and reused event data across cards on the home screen.', 'eab1c023'],
+				{
+					title: 'Shipping on iOS and Android',
+					text: 'I set up signed Android builds and a Fastlane workflow that signs the iOS app and uploads it to TestFlight. I added push delivery through Apple Push Notification service and Firebase Cloud Messaging so alerts could reach the installed apps.',
+					links: [
+						['TestFlight', 'd4ba0ad0'],
+						['Android builds', 'b063cee5'],
+						['Apple push', 'a9d67dad'],
+						['Firebase push', '5e8688ca'],
+					],
+				},
+				{
+					title: 'Making the directory easier to use',
+					text: 'I built the first peer filter sheet and mentor flag. A teammate added distance and mentor filtering. I later regrouped the Include options. I also added a 160% text setting and stacked display controls at larger sizes so they fit on narrow phones.',
+					links: [
+						['Initial filters', 'd891af8e'],
+						['Teammate’s filters', 'fde1c574'],
+						['Include options', 'a64e8d40'],
+						['Large text', '9f88539a'],
+					],
+				},
+				{
+					title: 'Reducing repeated event lookups',
+					text: 'I batched RSVP lookups on Home. Separately, I moved four permission helpers to PL/pgSQL so PostgreSQL could reuse their query plans across private events. On the test system, one member’s event list query fell from 364 ms to 47 ms. The access tests returned the same results.',
+					links: [
+						['Home feed', 'eab1c023'],
+						['Query and access tests', '951239b9'],
+					],
+				},
 			],
-			result:
-				'I changed nine chat read rules to check membership once per query instead of once per row. Across 19 test users and 31 tables and functions, the same rows stayed visible before and after the change.',
-			benchmark:
-				'I also changed how PostgreSQL reuses query plans for private events. On the test system, one events query took 47 ms instead of 364 ms, an 87% reduction. This measures database time for that query.',
 			release: 'Web by September 2026 · iOS November 5 · Android December 8, 2026',
 			links: [
 				{ label: 'App Store', href: 'https://apps.apple.com/us/app/the-sci-club/id6825594961' },
 				{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.thesciclub.app' },
-				{ label: 'Query measurement', href: 'https://github.com/Alfredx48/TheSciClub/commit/951239b9' },
 			],
-			steps: [
-				{
-					label: 'Discover',
-					title: 'Find a mentor',
-					text: 'Pick a mentor who shares your interests. Both profiles are visible in the directory.',
-					action: 'Open chat',
-				},
-				{
-					label: 'Message',
-					title: 'Start a private chat',
-					text: 'You and your mentor can read this exchange. What happens if a third club member tries to open the same chat?',
-					action: 'Try another account',
-				},
-				{
-					label: 'Check access',
-					title: 'Who sees the messages?',
-					text: 'Switch between accounts. PostgreSQL checks whether the viewer belongs to this conversation before returning messages.',
-				},
-			],
-			design:
-				'The directory helps people find each other. For messages, PostgreSQL checks that the reader belongs to the conversation, even when they request a thread directly by ID.',
 		},
 	},
 	{
 		name: "Mardini's Deli Cafe",
 		metrics: [
-			['15s → 5s', 'order refresh interval'],
+			['Card orders', 'verified before prep'],
 			['Group orders', 'one link, one checkout'],
 		],
 		link: 'https://mardinismenlopark.com',
@@ -130,9 +128,14 @@ const projectData = [
 		study: {
 			slug: 'mardinis',
 			title: 'Two sandwiches, from order to pickup',
-			role: 'I built online ordering for my family’s deli. Customers order on their phones, the kitchen works from a live ticket board, and both sides see when an order is ready.',
+			role: 'I built the ordering system for my family’s deli. The kitchen needs to know when to start cooking, even if a customer closes the browser right after paying.',
+			ai: 'I used Claude to help fix a layout problem on the order cards. Long totals could spill outside the card. I let the details wrap while keeping the pickup date and time together so staff can scan them at a glance.',
 			preview: [kitchen],
-			groupOrdering: 'For office lunches, the organizer shares a link and can set a deadline and a spending limit per person. Each person adds their own items with their name attached. The organizer checks out once and the kitchen gets a single ticket.',
+			groupOrdering: {
+				src: group,
+				alt: 'A group cart with three fictional diners, individual limits for guests and a $27 subtotal before checkout.',
+				text: 'Each guest adds items through a shared link. Rails checks the deadline and prices each guest’s items against the current menu before accepting a change. The spending limit applies to guests. The organizer checks out once, and the kitchen receives one ticket with names on the items.',
+			},
 			screens: [
 				{
 					label: 'Menu',
@@ -146,7 +149,14 @@ const projectData = [
 					title: 'Keep the sauce on the side',
 					src: cart,
 					alt: 'The sandwich order has a quantity of two, a $16 subtotal and the note “Sauce on the side”.',
-					text: 'The customer orders two sandwiches, adds a kitchen note and pays online. Rails recalculates the price from the menu before charging the card.',
+					text: 'The customer selects two falafel sandwiches and adds “Sauce on the side”. The app shows $16 before checkout.',
+				},
+				{
+					label: 'Checkout',
+					title: 'Review the pickup time',
+					src: checkout,
+					alt: 'The checkout page shows two sandwiches, the kitchen note and options for immediate or scheduled pickup.',
+					text: 'The customer checks the quantity and pickup estimate, then chooses when to collect the food. For this order they pay online after reviewing the details.',
 				},
 				{
 					label: 'Kitchen',
@@ -164,35 +174,9 @@ const projectData = [
 					text: 'The customer sees Ready on the same order, with the instructions and payment confirmed. Staff can match the order number at the counter.',
 				},
 			],
+			release: 'Online ordering and kitchen operations',
 			tracking:
-				'I cut the refresh interval on the active tracking page from 15 seconds to 5. When a customer reopens the page, it checks immediately so they can see a changed pickup time.',
-			simulation: 'Compare online payment with paying at pickup',
-			designTitle: 'When to send a ticket to the kitchen',
-			release: 'Kitchen screen live since September 27, 2026',
-			result:
-				'In a load test, slow Stripe requests tied up all three server threads. I added timeouts so the server could keep handling orders. If payment verification times out, the webhook returns a temporary error and Stripe can retry.',
-			steps: [
-				{
-					label: 'Cart',
-					title: 'Build a pickup order',
-					text: 'Change the quantity to see the subtotal. At checkout, Rails calculates the price again from the menu in PostgreSQL.',
-					action: 'Choose payment',
-				},
-				{ label: 'Checkout', title: 'Choose how to pay', action: 'Confirm payment' },
-				{
-					label: 'Kitchen',
-					title: 'Run the kitchen',
-					text: 'Staff can add prep time to a ticket. Try adding five minutes, then check what the customer sees.',
-					action: 'View tracking',
-				},
-				{
-					label: 'Pickup',
-					title: 'Follow the order',
-					text: 'The tracking page checks every five seconds while active and immediately when reopened. Mark the ticket ready to see the customer update.',
-				},
-			],
-			design:
-				'A customer can close the browser right after paying. I made the Rails server verify the full amount with Stripe before sending a card order to the kitchen. Orders marked for payment at pickup go straight through.',
+				'I shortened active tracking from 15 seconds to 5 and added an immediate refresh when the customer returns. That triples the scheduled requests per active page. The tracker skips background refreshes while the tab is hidden and stops when the order is complete or cancelled.',
 		},
 	},
 	{
