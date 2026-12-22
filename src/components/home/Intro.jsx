@@ -46,7 +46,7 @@ function Intro(props) {
 			</div>
 			<div class="intro-main">
 				<div>
-					<p class="eyebrow">Junior Software Engineer</p>
+					<p class="eyebrow">Software Engineer</p>
 					<h1 class="intro-name">Alfred Shaheen</h1>
 					<p class="role-focus">React · TypeScript · Rails · PostgreSQL</p>
 				</div>
