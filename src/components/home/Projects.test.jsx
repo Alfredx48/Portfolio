@@ -47,3 +47,32 @@ it('keeps the private conversation and kitchen examples separate from external l
 	expect(within(deli).getByRole('img', { name: /Paid ticket #101/ })).toBeVisible();
 	expect(within(deli).queryByRole('link', { name: 'Source' })).not.toBeInTheDocument();
 });
+
+it('features Pixel Rally with direct play, a separate study and the three real game screens', async () => {
+	render(() => (
+		<MemoryRouter>
+			<Route path="/" component={Projects} />
+			<Route path="/projects/:slug" component={StudyPage} />
+		</MemoryRouter>
+	));
+	const play = 'https://semi-addicting-games.netlify.app/play/pixel-rally';
+	expect(screen.getByText('16 games')).toBeVisible();
+	expect(screen.getByText('28 power-ups')).toBeVisible();
+	expect(screen.getByRole('link', { name: /Play Pixel Rally/ })).toHaveAttribute('href', play);
+	const study = screen.getByRole('link', { name: 'Engineering case study for Pixel Rally' });
+	expect(study).toHaveAttribute('href', '/projects/pixel-rally');
+	fireEvent.click(study);
+	expect(await screen.findByRole('heading', { name: 'Pixel Rally' })).toBeVisible();
+	expect(screen.getByRole('link', { name: /Play Pixel Rally/ })).toHaveAttribute('href', play);
+	expect(screen.getByRole('link', { name: 'Read the test' })).toHaveAttribute(
+		'href',
+		expect.stringContaining('powerRules.test.js')
+	);
+	expect(screen.queryByText(/simulated API responses/)).not.toBeInTheDocument();
+	const tour = within(screen.getByRole('region', { name: 'Product walkthrough' }));
+	expect(tour.getByRole('img', { name: /28 power-ups/ })).toBeVisible();
+	fireEvent.click(tour.getByRole('button', { name: /Next · Court/ }));
+	expect(tour.getByRole('img', { name: /neon court/ })).toBeVisible();
+	fireEvent.click(tour.getByRole('button', { name: /Next · Replay/ }));
+	expect(tour.getByRole('img', { name: /yellow Skip/ })).toBeVisible();
+});

@@ -110,7 +110,7 @@ Stripe.max_network_retries = 0`}</code>
 end`}</code>
 				</pre>
 			</figure>
-			<figure class="payment-paths">
+			<figure class="study-breakdown">
 				<figcaption>Rails checks the menu price before routing the order</figcaption>
 				<dl>
 					<dt>Pay at pickup</dt>
@@ -160,10 +160,78 @@ expect(order.reload.payment_status).to eq("unpaid")`}</code>
 	);
 }
 
+function PixelRally(props) {
+	const code = props.source + '/blob/505ed41d3e030374bf6984a5a86c8819a201af21/src/games/pixel-rally/';
+	return (
+		<>
+			<h2>Which browser decides the score?</h2>
+			<p>
+				The guest sends paddle movement and boost commands over PeerJS. The host runs the physics, checks collisions and
+				awards points. It sends the current court to the guest up to 30 times a second, with an immediate update when the
+				match changes phase.
+			</p>
+			<p>
+				That keeps both players on the same score, but the guest has to wait for a round trip to see a return. It also means
+				players have to trust the host. The guest can request a boost, but sending a new score has no effect.
+			</p>
+			<div class="card-links">
+				<a href={code + 'online.js'} target="_blank" rel="noopener noreferrer">
+					Match updates
+				</a>
+				<a href={code + 'online.test.js#L66-L78'} target="_blank" rel="noopener noreferrer">
+					Guest input test
+				</a>
+			</div>
+			<h2>Replay the point without rolling the dice again</h2>
+			<p>
+				The simulation advances in steps of 1/120 second. With replays enabled, the host saves every other step, including
+				ball trails, paddles and pickups. A circular buffer holds 180 frames, or three seconds of play. Once it fills, each
+				new frame replaces the oldest one. Even a minute-long rally needs just those 180 slots.
+			</p>
+			<p>
+				At half speed, the host reads those frames back and sends the displayed frame to the guest. Neither browser needs to
+				simulate the collision a second time.
+			</p>
+			<div class="card-links">
+				<a href={code + 'history.js'} target="_blank" rel="noopener noreferrer">
+					Replay buffer
+				</a>
+				<a href={code + 'PixelRally.jsx#L372-L381'} target="_blank" rel="noopener noreferrer">
+					Game loop
+				</a>
+			</div>
+			<h2>What happens when nine effects overlap?</h2>
+			<p>
+				Flashbang should wear off while Cloud Cover is still active. A single timer for the whole court would clear both.
+				Each effect belongs to the player, ball or court it changes, so the two players can even have separate clouds.
+			</p>
+			<figure class="study-breakdown">
+				<figcaption>One regression test, three views of the same rally</figcaption>
+				<dl>
+					<dt>Host</dt>
+					<dd>After 181 physics steps, the flash has expired and both players still have cloud cover.</dd>
+					<dt>Guest</dt>
+					<dd>A second match loads a copy of the host’s frame. Its active effect indicators must match the host’s.</dd>
+					<dt>Replay</dt>
+					<dd>The earlier frame still has 1.5 seconds of flash remaining. The live countdown left that snapshot intact.</dd>
+				</dl>
+			</figure>
+			<div class="card-links">
+				<a href={code + 'powerRules.test.js#L256-L279'} target="_blank" rel="noopener noreferrer">
+					Read the test
+				</a>
+				<a href={code + 'compatibility.js'} target="_blank" rel="noopener noreferrer">
+					Power-up rules
+				</a>
+			</div>
+		</>
+	);
+}
+
 export default function Engineering(props) {
 	return (
 		<section class="engineering" aria-label="Engineering decisions">
-			<Show when={props.project.study.slug === 'the-sci-club'} fallback={<Payments study={props.project.study} />}>
+			<Show when={props.project.study.slug === 'the-sci-club'}>
 				<ChatPolicy source={props.project.source} />
 				<For each={props.project.study.work}>
 					{(area) => (
@@ -174,6 +242,12 @@ export default function Engineering(props) {
 						</section>
 					)}
 				</For>
+			</Show>
+			<Show when={props.project.study.slug === 'mardinis'}>
+				<Payments study={props.project.study} />
+			</Show>
+			<Show when={props.project.study.slug === 'pixel-rally'}>
+				<PixelRally source={props.project.source} />
 			</Show>
 		</section>
 	);

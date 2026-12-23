@@ -44,6 +44,7 @@ function CommandPalette() {
 		{ group: 'Projects', label: 'All projects', icon: '🛠️', run: () => goToSection('projects') },
 		{ group: 'Projects', label: 'The SCI Club', icon: '↗', run: () => navigate('/projects/the-sci-club') },
 		{ group: 'Projects', label: 'Mardini’s Deli Cafe', icon: '↗', run: () => navigate('/projects/mardinis') },
+		{ group: 'Projects', label: 'Pixel Rally', icon: '↗', run: () => navigate('/projects/pixel-rally') },
 		{ group: 'Contact', label: 'Send me a message', icon: '✉️', run: () => navigate('/contact') },
 		{ group: 'Contact', label: 'Open résumé (PDF)', icon: '📄', run: () => openExternal(resumePdf) },
 		{ group: 'Contact', label: 'GitHub', icon: '🐙', run: () => openExternal('https://github.com/Alfredx48') },

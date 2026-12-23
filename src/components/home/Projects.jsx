@@ -2,6 +2,16 @@ import { For, Show } from 'solid-js';
 import { A } from '@solidjs/router';
 import projectData from '../../data/projectData';
 
+export function PlayLink(props) {
+	return (
+		<Show when={props.study?.play}>
+			<a class="play-link" href={props.study.play} target="_blank" rel="noopener noreferrer">
+				Play {props.study.name}
+			</a>
+		</Show>
+	);
+}
+
 function ProjectCard(props) {
 	return (
 		<article class="card project-card">
@@ -20,11 +30,12 @@ function ProjectCard(props) {
 				<p>{props.project.description}</p>
 				<ProjectFacts project={props.project} />
 				<div class="card-links">
+					<PlayLink study={props.project.study} />
 					<Show when={props.project.study}>
 						{(study) => (
 							<A
 								class="study-link"
-								aria-label={'Engineering case study for ' + props.project.name}
+								aria-label={'Engineering case study for ' + (study().name ?? props.project.name)}
 								href={'/projects/' + study().slug}
 							>
 								Engineering case study

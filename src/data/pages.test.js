@@ -4,7 +4,14 @@ import { pathKey, updateHead } from './pages';
 it('updates canonical URLs and preview cards when navigating between portfolio and missing pages', () => {
 	const doc = document.implementation.createHTMLDocument();
 	doc.head.innerHTML = '<link rel="canonical"><script type="application/ld+json"></script>';
-	for (const path of ['/projects/the-sci-club', '/projects/mardinis', '/contact', '/unknown', '/']) {
+	for (const path of [
+		'/projects/the-sci-club',
+		'/projects/mardinis',
+		'/projects/pixel-rally',
+		'/contact',
+		'/unknown',
+		'/',
+	]) {
 		updateHead(doc, pathKey(path + '/'));
 		const canonical = doc.querySelector('link[rel="canonical"]');
 		if (path === '/unknown') {

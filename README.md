@@ -60,4 +60,4 @@ To add a project, add an entry to [`src/data/projectData.js`](src/data/projectDa
 
 ## Deployment
 
-The site is static and deployed on Netlify. The build prerenders both case studies, generates contact metadata and writes entry pages for all game routes. Netlify serves 404.html for unknown URLs.
+The site is static and deployed on Netlify. The build prerenders all three case studies, generates contact metadata and writes entry pages for all game routes. Netlify serves 404.html for unknown URLs.

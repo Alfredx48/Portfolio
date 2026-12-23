@@ -10,7 +10,12 @@ import menu from '../assets/projects/deli-menu.webp';
 import cart from '../assets/projects/deli-cart.webp';
 import kitchen from '../assets/projects/deli-kitchen.webp';
 import ready from '../assets/projects/deli-ready.webp';
-import semiGames from '../assets/projects/semi-addicting-games.webp';
+import rallyCourt from '../assets/projects/rally-court.webp';
+import rallySetup from '../assets/projects/rally-setup.webp';
+import rallyReplay from '../assets/projects/rally-replay.webp';
+
+const arcade = 'https://semi-addicting-games.netlify.app';
+const arcadeSource = 'https://github.com/Alfredx48/semi-addicting-games';
 
 // `link` is the main destination (a live site or a demo video) and `linkLabel`
 // names it. `source` is optional; a card only shows the links it has.
@@ -181,13 +186,52 @@ const projectData = [
 	},
 	{
 		name: 'Semi-Addicting Games',
-		image: semiGames,
-		metrics: [['15 games', 'from a two-game school project']],
-		link: 'https://semi-addicting-games.netlify.app',
-		linkLabel: 'Live site',
-		source: 'https://github.com/Alfredx48/semi-addicting-games',
-		description: 'In 2026 I expanded our 2022 team project with touch controls, saved scores and online Tic-Tac-Toe.',
+		metrics: [
+			['16 games', 'in the arcade'],
+			['28 power-ups', 'in Pixel Rally'],
+		],
+		link: arcade,
+		linkLabel: 'All games',
+		source: arcadeSource,
+		description:
+			'I expanded our team’s two-game school project into a React arcade. In Pixel Rally, two players can share a keyboard or play online and watch the same goal in slow motion.',
 		tech: ['React', 'Canvas', 'PeerJS', 'Vitest'],
+		study: {
+			name: 'Pixel Rally',
+			slug: 'pixel-rally',
+			play: arcade + '/play/pixel-rally',
+			release: 'Part of Semi-Addicting Games · Solo, local and online multiplayer',
+			role: 'A shot can split into several balls while the goal moves. If each browser rolls its own power-ups, the players could disagree about who scored. I built Pixel Rally around one simulation that both players watch.',
+			preview: [rallyCourt],
+			title: 'From serve to slow motion',
+			screenNote: 'Classic mode against the CPU · Captured from a local build',
+			screens: [
+				{
+					label: 'Setup',
+					wide: true,
+					src: rallySetup,
+					alt: 'Classic Mode set to five points against the Normal CPU, with all 28 power-ups enabled.',
+					title: 'Try a specific combination',
+					text: 'Choose Disable All, then enable Giant Ball and Decoy. Pick up Giant Ball before Decoy and both balls will be oversized. Add Moving Goal to see how the changing target affects a return.',
+				},
+				{
+					label: 'Court',
+					wide: true,
+					src: rallyCourt,
+					alt: 'Cyan and pink paddles guard narrow goals on a neon court with six power-up icons.',
+					title: 'Aim for the opening',
+					text: 'Only the gap between the posts counts as a goal. A shot above or below it bounces back. Time a boost as the ball meets your paddle to speed up the return.',
+				},
+				{
+					label: 'Replay',
+					wide: true,
+					src: rallyReplay,
+					alt: 'The replay zooms in on the ball and court with a yellow Skip button below.',
+					title: 'Watch the point again',
+					text: 'After the goal, the replay shows the approach at half speed. The ball trail, paddle positions and remaining power-ups come from the recorded match.',
+				},
+			],
+		},
 	},
 ];
 

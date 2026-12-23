@@ -64,6 +64,13 @@
 	--wash: linear-gradient(135deg, #a8543c, #eead6b);
 	--highlight: #ffbc82;
 }
+.rally .product-tour {
+	--wash: linear-gradient(135deg, #44327c, #171335);
+	--highlight: #8aedff;
+}
+.rally .study-breakdown dt {
+	color: #8aedff;
+}
 .screen-picker {
 	display: grid;
 	grid-auto-flow: column;
@@ -219,17 +226,17 @@
 	color: var(--accent);
 	overflow-wrap: anywhere;
 }
-.payment-paths dl {
+.study-breakdown dl {
 	display: grid;
 	grid-template-columns: auto 1fr;
 	gap: 1rem;
 	margin: 1rem 0 0;
 }
-.payment-paths dt {
+.study-breakdown dt {
 	font-weight: 650;
 	color: #ffbc82;
 }
-.payment-paths dd {
+.study-breakdown dd {
 	margin: 0;
 	color: var(--text-muted);
 }
@@ -243,11 +250,11 @@
 	}
 }
 @media (max-width: 480px) {
-	.payment-paths dl {
+	.study-breakdown dl {
 		grid-template-columns: 1fr;
 		gap: 0.2rem;
 	}
-	.payment-paths dd + dt {
+	.study-breakdown dd + dt {
 		margin-top: 0.75rem;
 	}
 	.screen-picker {

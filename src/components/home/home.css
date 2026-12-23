@@ -405,7 +405,7 @@ body:has(.home) .logo {
 	grid-template-columns: 0.8fr 1.2fr;
 }
 .project-card:last-child .project-art {
-	background: linear-gradient(120deg, #554480, #a28be2);
+	background: linear-gradient(135deg, #44327c, #171335);
 	height: 100%;
 	align-items: center;
 	padding: 1.5rem;
@@ -425,6 +425,17 @@ body:has(.home) .logo {
 .card-links {
 	align-items: center;
 	flex-wrap: wrap;
+}
+.card-links .play-link {
+	color: #8aedff;
+	border: 1px solid currentColor;
+	border-radius: 0.5rem;
+	padding: 0.6rem 0.9rem;
+}
+.card-links .play-link:hover {
+	background: #8aedff;
+	color: #0b2230;
+	text-decoration: none;
 }
 .card-links .study-link {
 	color: #0b2230;

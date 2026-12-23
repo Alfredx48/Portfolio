@@ -6,7 +6,7 @@ export const pathKey = (path) => path.replace(/\/+$/, '') || '/';
 const pages = {
 	'/': [
 		'Alfred Shaheen | Software Engineer',
-		'Explore my web and mobile work on The SCI Club and the ordering and kitchen software behind Mardini’s Deli Cafe.',
+		'Explore my work on The SCI Club, online ordering for Mardini’s Deli Cafe and multiplayer games in the browser.',
 		'portfolio',
 	],
 	'/projects/the-sci-club': [
@@ -18,6 +18,11 @@ const pages = {
 		"Mardini's Deli Cafe | Alfred Shaheen",
 		'Follow an order from menu to pickup and see how I handled Stripe timeouts and duplicate payment confirmations in Rails.',
 		'mardinis',
+	],
+	'/projects/pixel-rally': [
+		'Pixel Rally | Alfred Shaheen',
+		'See how Pixel Rally keeps two browsers on the same score, combines 28 power-ups and replays goals in slow motion with a three-second buffer.',
+		'pixel-rally',
 	],
 	'/contact': [
 		'Contact | Alfred Shaheen',
