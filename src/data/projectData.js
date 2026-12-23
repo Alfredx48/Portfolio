@@ -10,6 +10,7 @@ import menu from '../assets/projects/deli-menu.webp';
 import cart from '../assets/projects/deli-cart.webp';
 import kitchen from '../assets/projects/deli-kitchen.webp';
 import ready from '../assets/projects/deli-ready.webp';
+import arcadeHome from '../assets/projects/semi-addicting-games.webp';
 import rallyCourt from '../assets/projects/rally-court.webp';
 import rallySetup from '../assets/projects/rally-setup.webp';
 import rallyReplay from '../assets/projects/rally-replay.webp';
@@ -186,6 +187,7 @@ const projectData = [
 	},
 	{
 		name: 'Semi-Addicting Games',
+		image: arcadeHome,
 		metrics: [
 			['16 games', 'in the arcade'],
 			['28 power-ups', 'in Pixel Rally'],

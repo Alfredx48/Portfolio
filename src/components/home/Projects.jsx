@@ -16,7 +16,7 @@ function ProjectCard(props) {
 	return (
 		<article class="card project-card">
 			<div class="project-art" aria-hidden="true">
-				<For each={props.project.study?.preview ?? [props.project.image]}>{(src) => <img src={src} alt="" />}</For>
+				<For each={props.project.image ? [props.project.image] : props.project.study.preview}>{(src) => <img src={src} alt="" />}</For>
 			</div>
 			<div class="project-body">
 				<h3 class="card-title">
