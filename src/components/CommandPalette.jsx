@@ -1,3 +1,4 @@
+import { gamePaths, pathKey } from '../data/pages';
 import { modalFocus } from '../utils/modalFocus';
 import { useLocation, useNavigate } from '@solidjs/router';
 import { createEffect, createMemo, createSignal, For, on, Show } from 'solid-js';
@@ -38,9 +39,16 @@ function CommandPalette() {
 
 	const openExternal = (url) => window.open(url, '_blank', 'noopener,noreferrer');
 
+	const isGame = () => gamePaths.has(pathKey(location.pathname));
 	const commands = () => [
+		{ group: 'Projects', label: 'All projects', icon: '🛠️', run: () => goToSection('projects') },
+		{ group: 'Projects', label: 'The SCI Club', icon: '↗', run: () => navigate('/projects/the-sci-club') },
+		{ group: 'Projects', label: 'Mardini’s Deli Cafe', icon: '↗', run: () => navigate('/projects/mardinis') },
+		{ group: 'Contact', label: 'Send me a message', icon: '✉️', run: () => navigate('/contact') },
+		{ group: 'Contact', label: 'Open résumé (PDF)', icon: '📄', run: () => openExternal(resumePdf) },
+		{ group: 'Contact', label: 'GitHub', icon: '🐙', run: () => openExternal('https://github.com/Alfredx48') },
+		{ group: 'Contact', label: 'LinkedIn', icon: '💼', run: () => openExternal('https://www.linkedin.com/in/alfredx48/') },
 		{ group: 'Jump to', label: 'About', icon: '👋', run: () => goToSection('about') },
-		{ group: 'Jump to', label: 'Projects', icon: '🛠️', run: () => goToSection('projects') },
 		{ group: 'Jump to', label: 'Playground', icon: '🎮', run: () => goToSection('playground') },
 		{ group: 'Play', label: 'Neon Ricochet', icon: '✦', run: () => navigate('/neon-ricochet') },
 		{ group: 'Play', label: 'RPC Simulator', icon: '✂️', run: () => navigate('/rpc-simulator') },
@@ -59,11 +67,7 @@ function CommandPalette() {
 			},
 		},
 		{ group: 'Play', label: 'Games & stats', icon: '📊', run: () => navigate('/games') },
-		{ group: 'Contact', label: 'Send me a message', icon: '✉️', run: () => navigate('/contact') },
-		{ group: 'Contact', label: 'Open résumé (PDF)', icon: '📄', run: () => openExternal(resumePdf) },
-		{ group: 'Contact', label: 'GitHub', icon: '🐙', run: () => openExternal('https://github.com/Alfredx48') },
-		{ group: 'Contact', label: 'LinkedIn', icon: '💼', run: () => openExternal('https://www.linkedin.com/in/alfredx48/') },
-		{ group: 'Fun', label: 'Achievements', icon: '🏆', run: () => setTrophiesOpen(true) },
+		...(isGame() ? [{ group: 'Fun', label: 'Achievements', icon: '🏆', run: () => setTrophiesOpen(true) }] : []),
 		// Only offered once you've found it the old-fashioned way
 		...(unlocked().has('konami')
 			? [{ group: 'Fun', label: partyMode() ? 'Stop the party' : 'Party mode', icon: '🎉', run: togglePartyMode }]
@@ -85,7 +89,7 @@ function CommandPalette() {
 			if (!open) return;
 			setQuery('');
 			setActive(0);
-			unlock('palette');
+			unlock('palette', { notify: isGame() });
 			queueMicrotask(() => input?.focus());
 		}),
 	);

@@ -227,8 +227,8 @@
 	letter-spacing: 0.06em;
 }
 
-body:has(.home),
-body:has(.study) {
+body:has(.home, .study, .contact, .not-found) {
+	--bg: #0b1626;
 	--bg-sunken: #101f31;
 	--text: #f3f5f9;
 	--text-muted: #b7c6d7;
@@ -236,9 +236,13 @@ body:has(.study) {
 	background: radial-gradient(ellipse 70% 560px at 18% 0%, #15394980, transparent), #0b1626;
 	isolation: isolate;
 }
-body:has(.home) .trophy-button,
-body:has(.study) .trophy-button {
-	display: none;
+.not-found {
+	justify-content: center;
+	text-align: center;
+}
+.not-found p {
+	color: var(--text-muted);
+	max-width: 42ch;
 }
 .home {
 	width: min(1140px, 100% - 5rem);
@@ -326,12 +330,16 @@ body:has(.home) .logo {
 	font-weight: 600;
 	font-size: 0.95rem;
 }
+.contact .btn,
+.not-found .btn,
 .intro-actions .btn,
 .study-link {
 	background: var(--accent);
 	color: #0b2230;
 	font-weight: 650;
 }
+.contact .btn:hover,
+.not-found .btn:hover,
 .intro-actions .btn:hover,
 .study-link:hover {
 	background: #affde7;
@@ -549,4 +557,19 @@ body:has(.home) .logo {
 	.metrics dd {
 		font-size: 1.05rem;
 	}
+}
+
+#playground .card-list {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+}
+#playground .game-card {
+	background: var(--bg-sunken);
+	padding: 1rem;
+}
+#playground summary {
+	cursor: pointer;
+	color: var(--text-muted);
+	margin-top: 1rem;
+	padding-block: 0.65rem;
 }

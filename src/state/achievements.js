@@ -44,13 +44,13 @@ export { unlocked };
 
 export const secretsFound = () => ACHIEVEMENTS.filter((a) => a.secret && unlocked().has(a.id)).length;
 
-export function unlock(id) {
+export function unlock(id, { notify = true } = {}) {
 	const achievement = ACHIEVEMENTS.find((a) => a.id === id);
 	if (!achievement || unlocked().has(id)) return;
 	const next = new Set(unlocked()).add(id);
 	setUnlocked(next);
 	save(STORAGE_KEY, [...next]);
-	toast(`🏆 Achievement unlocked: ${achievement.title}`, 'achievement');
+	if (notify) toast(`🏆 Achievement unlocked: ${achievement.title}`, 'achievement');
 }
 
 export function resetAchievements() {

@@ -1,6 +1,6 @@
-import { pathKey, updateHead } from './data/pages';
+import { gamePaths, pathKey, updateHead } from './data/pages';
 import { A, useLocation } from '@solidjs/router';
-import { createEffect, onCleanup, onMount } from 'solid-js';
+import { Show, createEffect, onCleanup, onMount } from 'solid-js';
 import CommandPalette from './components/CommandPalette';
 import FoundMessage from './components/FoundMessage';
 import Logo from './components/Logo';
@@ -13,7 +13,11 @@ const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'ar
 
 function App(props) {
 	const location = useLocation();
-	createEffect(() => updateHead(document, pathKey(location.pathname)));
+	const isGame = () => gamePaths.has(pathKey(location.pathname));
+	createEffect(() => {
+		updateHead(document, pathKey(location.pathname));
+		if (!isGame()) setTrophiesOpen(false);
+	});
 	onMount(() => {
 		let konamiProgress = 0;
 
@@ -36,7 +40,7 @@ function App(props) {
 			konamiProgress = key === KONAMI[konamiProgress] ? konamiProgress + 1 : key === KONAMI[0] ? 1 : 0;
 			if (konamiProgress === KONAMI.length) {
 				konamiProgress = 0;
-				unlock('konami');
+				unlock('konami', { notify: isGame() });
 				const on = togglePartyMode();
 				toast(on ? '🎉 Party mode! Enter the code again to stop.' : 'Party over.', 'info');
 			}
@@ -53,7 +57,7 @@ function App(props) {
 			</A>
 			<FoundMessage />
 			<main>{props.children}</main>
-			<Trophies />
+			<Show when={isGame()}><Trophies /></Show>
 			<CommandPalette />
 		</>
 	);
