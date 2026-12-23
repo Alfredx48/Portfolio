@@ -73,7 +73,8 @@ export function actualCurves(samples, types, n = POINTS) {
 // Types that weren't drawn count as the flat guess, so leaving them out can't dodge the comparison.
 export function scorePrediction(prediction, samples, types, n = POINTS) {
 	const actual = actualCurves(samples, types, n);
-	if (!actual || !types.some((type) => hasSketch(prediction[type]))) return null;
+	const drawn = types.filter((type) => hasSketch(prediction[type])).length;
+	if (!actual || !drawn) return null;
 
 	const flat = 1 / types.length;
 	const meanError = (curve, type) => curve.reduce((sum, value, i) => sum + Math.abs(value - actual[type][i]), 0) / n;
@@ -86,9 +87,12 @@ export function scorePrediction(prediction, samples, types, n = POINTS) {
 	const error = Object.values(errors).reduce((sum, e) => sum + e, 0) / types.length;
 	flatError /= types.length;
 
+	// A single lucky extinction guess can beat the baseline by more than 25%.
+	// Keep partial credit, but require two predictions for an Oracle-level score.
+	const maximum = drawn === 1 ? ORACLE_SCORE - 1 : 100;
 	const skill = flatError > 0 ? 1 - error / flatError : 0;
 	return {
-		score: Math.min(100, Math.max(0, Math.round(skill * 100))),
+		score: Math.min(maximum, Math.max(0, Math.round(skill * 100))),
 		accuracy: Math.min(100, Math.max(0, Math.round(100 - error * 100))),
 		errors,
 		flatError,

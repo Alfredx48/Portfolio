@@ -106,6 +106,14 @@ describe('scorePrediction', () => {
 		expect(result.score).toBeLessThan(100);
 	});
 
+	it('keeps a lucky single extinction prediction below Oracle even when it is exact', () => {
+		const extinct = [0, 10].map((t) => ({ t, rock: 0, paper: 20, scissors: 10 }));
+		const one = scorePrediction({ rock: flat(0) }, extinct, TYPES);
+		expect(one.score).toBeGreaterThan(0);
+		expect(one.score).toBeLessThan(ORACLE_SCORE);
+		expect(scorePrediction({ rock: flat(0), paper: flat(2 / 3) }, extinct, TYPES).score).toBe(100);
+	});
+
 	it('scores a single drawn type at 0 when that line is no better than flat', () => {
 		expect(scorePrediction({ paper: flat(1 / 3) }, samples, TYPES).score).toBe(0);
 		expect(scorePrediction({ paper: flat(0) }, samples, TYPES).score).toBe(0);

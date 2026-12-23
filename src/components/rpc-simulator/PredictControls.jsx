@@ -37,6 +37,7 @@ function PredictControls(props) {
 				<button type="button" class="btn btn-ghost" onClick={() => props.onClear(props.type())}>
 					Clear line
 				</button>
+				<span class="rpc-predict-note">Draw at least two types to qualify for Oracle.</span>
 			</Show>
 			{/* Always in the page, so screen readers announce the score when it appears */}
 			<span class="rpc-predict-note" role="status" aria-live="polite">
