@@ -79,7 +79,7 @@ export function ProjectFacts(props) {
 	return (
 		<>
 			<dl class="metrics">
-				<For each={props.project.metrics}>
+				<For each={props.metrics ?? props.project.metrics}>
 					{([value, label]) => (
 						<div>
 							<dt>{label}</dt>

@@ -33,7 +33,7 @@ export default function CaseStudy(props) {
 						/>
 					</Show>
 				</div>
-				<ProjectFacts project={props.project} />
+				<ProjectFacts project={props.project} metrics={props.study.metrics} />
 				<div class="card-links">
 					<PlayLink study={props.study} />
 					<a href={props.project.link} target="_blank" rel="noopener noreferrer">

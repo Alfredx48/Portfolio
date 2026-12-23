@@ -185,9 +185,9 @@ function PixelRally(props) {
 			</div>
 			<h2>Why the paddle snapped back to center</h2>
 			<p>
-				In a two-browser test with <strong>180 ms of delay added to outgoing guest messages</strong>, the guest held the up
-				arrow and released it. The host had moved the paddle from 250 to 55 court units. On release, it went straight back to
-				250.
+				The test used two browser profiles on one computer with <strong>180 ms of artificial delay</strong> on messages from
+				the guest. Holding the up arrow moved the paddle from 250 to 55 court units on the host. Releasing it sent the paddle
+				straight back to 250.
 			</p>
 			<p>
 				The guest was still sending its old target alongside the stop command. The host treated that position as a new

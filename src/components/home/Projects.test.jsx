@@ -64,6 +64,16 @@ it('features Pixel Rally with direct play, a separate study and the three real g
 	fireEvent.click(study);
 	expect(await screen.findByRole('heading', { name: 'Pixel Rally' })).toBeVisible();
 	expect(screen.getByRole('link', { name: /Play Pixel Rally/ })).toHaveAttribute('href', play);
+	expect(screen.getByText('180 frames')).toBeVisible();
+	expect(screen.getByText('28 power-ups')).toBeVisible();
+	expect(screen.getByText(/Cameron, John and I/)).toBeVisible();
+	expect(screen.getByRole('link', { name: '2022 team project' })).toHaveAttribute(
+		'href',
+		'https://github.com/Alfredx48/semi-addicting-games/tree/v1-classic'
+	);
+	expect(screen.getByRole('heading', { name: 'How I used AI' })).toBeVisible();
+	expect(screen.getByText(/removing the fix in a scratch copy/)).toBeVisible();
+	expect(screen.getByText(/two browser profiles on one computer/)).toBeVisible();
 	expect(screen.getByRole('heading', { name: /paddle snapped back/ })).toBeVisible();
 	expect(screen.getByRole('link', { name: 'Key release regression test' })).toHaveAttribute(
 		'href',

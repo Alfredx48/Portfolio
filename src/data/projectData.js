@@ -200,7 +200,14 @@ const projectData = [
 			name: 'Pixel Rally',
 			slug: 'pixel-rally',
 			play: arcade + '/play/pixel-rally',
-			release: 'Part of Semi-Addicting Games · Solo, local and online multiplayer',
+			release:
+				'Cameron, John and I built the original two-game arcade for school in 2022. I rebuilt the arcade in 2026 and added Pixel Rally.',
+			links: [{ label: '2022 team project', href: arcadeSource + '/tree/v1-classic' }],
+			metrics: [
+				['180 frames', 'in the 3-second replay buffer'],
+				['28 power-ups', 'in Pixel Rally'],
+			],
+			ai: 'I asked an AI coding assistant to test multiplayer in two browser sessions, including what happens when messages arrive late. It reproduced the paddle jump, traced it to a stale position and wrote the fix and regression test. A second AI review checked the test by removing the fix in a scratch copy. The paddle jumped back to 250 instead of staying at 62.5, and the test failed.',
 			role: 'A shot can split into several balls while the goal moves. If each browser rolls its own power-ups, the players could disagree about who scored. I built Pixel Rally around one simulation that both players watch.',
 			preview: [rallyCourt],
 			title: 'From serve to slow motion',
