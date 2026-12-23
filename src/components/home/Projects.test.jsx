@@ -64,6 +64,11 @@ it('features Pixel Rally with direct play, a separate study and the three real g
 	fireEvent.click(study);
 	expect(await screen.findByRole('heading', { name: 'Pixel Rally' })).toBeVisible();
 	expect(screen.getByRole('link', { name: /Play Pixel Rally/ })).toHaveAttribute('href', play);
+	expect(screen.getByRole('heading', { name: /paddle snapped back/ })).toBeVisible();
+	expect(screen.getByRole('link', { name: 'Key release regression test' })).toHaveAttribute(
+		'href',
+		expect.stringContaining('online.test.js#L128-L143')
+	);
 	expect(screen.getByRole('link', { name: 'Read the test' })).toHaveAttribute(
 		'href',
 		expect.stringContaining('powerRules.test.js')

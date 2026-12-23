@@ -161,14 +161,15 @@ expect(order.reload.payment_status).to eq("unpaid")`}</code>
 }
 
 function PixelRally(props) {
-	const code = props.source + '/blob/505ed41d3e030374bf6984a5a86c8819a201af21/src/games/pixel-rally/';
+	const revision = props.source + '/blob/651fe59004622830c843c0d45f32eff4d577a27f/';
+	const code = revision + 'src/games/pixel-rally/';
 	return (
 		<>
 			<h2>Which browser decides the score?</h2>
 			<p>
 				The guest sends paddle movement and boost commands over PeerJS. The host runs the physics, checks collisions and
-				awards points. It sends the current court to the guest up to 30 times a second, with an immediate update when the
-				match changes phase.
+				awards points. It sends the current court to the guest up to 30 times a second during play. If the connection backs
+				up, the host skips intermediate frames.
 			</p>
 			<p>
 				That keeps both players on the same score, but the guest has to wait for a round trip to see a return. It also means
@@ -178,8 +179,42 @@ function PixelRally(props) {
 				<a href={code + 'online.js'} target="_blank" rel="noopener noreferrer">
 					Match updates
 				</a>
-				<a href={code + 'online.test.js#L66-L78'} target="_blank" rel="noopener noreferrer">
+				<a href={code + 'online.test.js#L67-L82'} target="_blank" rel="noopener noreferrer">
 					Guest input test
+				</a>
+			</div>
+			<h2>Why the paddle snapped back to center</h2>
+			<p>
+				In a two-browser test with <strong>180 ms of delay added to outgoing guest messages</strong>, the guest held the up
+				arrow and released it. The host had moved the paddle from 250 to 55 court units. On release, it went straight back to
+				250.
+			</p>
+			<p>
+				The guest was still sending its old target alongside the stop command. The host treated that position as a new
+				destination. The fix gives a key release its own flag so the host stops the paddle where it is. Mouse and touch
+				inputs still send a destination.
+			</p>
+			<p>
+				The regression test advances the host while the guest still has the old position, releases the key, then runs 18 more
+				physics steps. The paddle must stay put until a new pointer target arrives.
+			</p>
+			<div class="card-links">
+				<a
+					href={revision + 'docs/pixel-rally/showcase/README.md#two-independent-sessions'}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Two-browser test
+				</a>
+				<a
+					href={props.source + '/commit/9522042a322b20ccaba3059071d871c03388d597'}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					See the fix
+				</a>
+				<a href={code + 'online.test.js#L128-L143'} target="_blank" rel="noopener noreferrer">
+					Key release regression test
 				</a>
 			</div>
 			<h2>Replay the point without rolling the dice again</h2>
@@ -196,7 +231,7 @@ function PixelRally(props) {
 				<a href={code + 'history.js'} target="_blank" rel="noopener noreferrer">
 					Replay buffer
 				</a>
-				<a href={code + 'PixelRally.jsx#L372-L381'} target="_blank" rel="noopener noreferrer">
+				<a href={code + 'PixelRally.jsx#L441-L450'} target="_blank" rel="noopener noreferrer">
 					Game loop
 				</a>
 			</div>
