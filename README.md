@@ -1,63 +1,45 @@
-# Alfred Shaheen: Portfolio
+# Alfred Shaheen · Software Engineer
 
-My personal site: who I am, the projects I've built, and a few games I made along the way. Built with [SolidJS](https://solidjs.com) and [Vite](https://vite.dev).
+[Portfolio](https://alfredshaheen.dev/) · [Résumé](src/assets/Resume.pdf) · [Contact](https://alfredshaheen.dev/contact) · [GitHub](https://github.com/Alfredx48)
 
-## Hidden games
+I build web and mobile software for a spinal cord injury community, my family’s deli and a browser arcade. I’m looking for my first frontend, backend or full-stack engineering role.
 
-On desktop, a glowing blob follows your cursor. Move it around the space between the section links and the keyboard shortcut in the header and it lights up links to three hidden games. Touch screens have no cursor to hunt with, so phones skip the blob and the hidden links. Opening one that way shows a "you found it" message. The games are also listed openly in the **Playground** section for anyone who'd rather not hunt.
+## Engineering case studies
 
-- **RPC Simulator** (`/rpc-simulator`): rocks, papers and scissors bounce around a canvas, and whatever one beats becomes its type, until only one type is left. Bet on the winner to build a streak, click the board to drop in reinforcements (dropping mid-round voids your bet), and watch a live population chart with hover tooltips. The physics (elastic collisions, overlap resolution, wall bounces) is in [`simulation.js`](src/components/rpc-simulator/simulation.js), separate from the UI so it can be unit-tested.
-- **Memory Game** (`/memory-game`): three difficulties, a timer, match combos, star ratings and saved best scores.
-- **TicTacToe** (`/tictactoe`): play a friend or an AI on Easy, Medium or Impossible, as X or O. Impossible is minimax with alpha-beta pruning; its test plays out every possible game against it and checks it never loses.
+| Project | Problem and evidence |
+| --- | --- |
+| [The SCI Club](https://alfredshaheen.dev/projects/the-sci-club) | **Who can read a private message?** I moved repeated membership checks out of the per-row path in PostgreSQL. A local query for 1,000 messages went from 54 ms to 0.4 ms. [Access tests](https://github.com/Alfredx48/TheSciClub/commit/9e2be9af) compared visibility for 19 test users. |
+| [Mardini’s Deli Cafe](https://alfredshaheen.dev/projects/mardinis) | **What if Stripe stops responding or confirms payment twice?** A simulated stall exposed overlapping retries. Tuning the Rails client reduced the lookup from 32.5 to 10 seconds. The study also shows how a row lock protects orders from duplicate confirmations. |
+| [Pixel Rally](https://alfredshaheen.dev/projects/pixel-rally) | **Why did a paddle jump when the player released a key?** With 180 ms of artificial delay, a stale target sent the paddle back to center. The [fix and regression test](https://github.com/Alfredx48/semi-addicting-games/commit/9522042a322b20ccaba3059071d871c03388d597) distinguish a key release from a pointer move. [Play the game](https://semi-addicting-games.netlify.app/play/pixel-rally). |
 
-The [games hub](/src/components/games/GamesHub.jsx) also features Neon Ricochet, Ultimate Tic-Tac-Toe, online play and a daily challenge.
+I used AI coding tools on these projects. Each study describes a specific example and how the work was checked. The SCI Club and Mardini’s walkthroughs use fictional data. Pixel Rally shows a local match against the CPU.
 
-## Engineering examples
+## Inside this portfolio
 
-- [Ultimate AI](src/components/tictactoe/ultimate/logic.js) and [tests](src/components/tictactoe/ultimate/logic.test.js)
-- [Simulation physics](src/components/rpc-simulator/simulation.js) and [wormholes](src/components/rpc-simulator/portals.js)
-- [Project case studies](src/data/projectData.js) use fictional examples only.
+- **Rendering and sharing.** [SolidJS and Vite](src/index.jsx) power the interactive site. The [build script](scripts/prerender.js) renders all three studies to HTML, generates the sitemap and creates a 404 page. [Route metadata](src/data/pages.js) keeps canonical links and share cards in sync across direct visits and client navigation.
+- **Accessibility.** The [app shell](src/App.jsx) offers a skip link and keyboard shortcuts. [Modal focus management](src/utils/modalFocus.js) keeps keyboard navigation inside open dialogs. The [walkthrough](src/components/home/ProductTour.jsx) announces screen changes and offers full-size images.
+- **Tests.** [GitHub Actions](.github/workflows/check.yml) runs lint, a production build and Vitest on pushes and pull requests. Examples include [case study navigation](src/components/home/Projects.test.jsx), [share metadata](src/data/pages.test.js) and [Tic-Tac-Toe search](src/components/tictactoe/logic.test.js).
 
-## Other things to find
+## Run locally
 
-- **Command palette:** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to any section, game or link.
-- **Achievements:** 28 of them, from finding the hidden links to holding the Impossible AI to a draw. Open achievements in Playground or use the trophy button on game pages. Progress is saved in your browser.
-- **↑ ↑ ↓ ↓ ← → ← → B A**
-
-## Running it
+Use Node.js 22.12 or newer and npm. Run each command from the repository root.
 
 ```bash
 npm ci
-npm run check     # lint, build and run all tests
-npm run format    # optional, formats src with Prettier
-npm run dev       # http://localhost:3000
-npm test          # Vitest in watch mode
-npm run build     # production build in dist/
-npm run preview   # serve the build locally
+npm run check     # lint, production build and all tests
+npm run dev       # development server on http://localhost:3000
+npm test          # Vitest watch mode
+npm run build     # production files in dist/
+npm run preview   # serve the production build locally
 ```
 
-## Project layout
+The [project data](src/data/projectData.js) holds the project cards and walkthroughs. [Engineering.jsx](src/components/home/Engineering.jsx) contains the technical explanations. Netlify serves the static build and returns the generated 404 page for unknown paths.
 
-```
-src/
-  index.jsx                 Router and routes
-  App.jsx                   Layout shared by all pages, keyboard shortcuts
-  state/                    Achievements and app-wide UI state (palette, trophies, party mode)
-  components/
-    home/                   Home page: intro column, about, projects, playground, blob
-    contact/                Contact form (EmailJS)
-    rpc-simulator/          Canvas simulation, population chart, pure physics module
-    memory-game/
-    tictactoe/              Game UI and logic.js (win detection, minimax AI)
-    ui/                     Shared controls
-    CommandPalette.jsx, Trophies.jsx, FoundMessage.jsx
-  data/                     Project and playground content
-  utils/                    Toasts, confetti, safe localStorage
-scripts/prerender.js       Static studies, metadata, sitemap and Netlify routes
-```
+## Playground and shortcuts
 
-To add a project, add an entry to [`src/data/projectData.js`](src/data/projectData.js). `source` is optional.
+Open [Games & stats](https://alfredshaheen.dev/games) for the full collection. The [Ultimate Tic-Tac-Toe opponent](src/components/tictactoe/ultimate/logic.js) and [collision simulator](src/components/rpc-simulator/simulation.js) are examples of game logic separate from the UI.
 
-## Deployment
-
-The site is static and deployed on Netlify. The build prerenders all three case studies, generates contact metadata and writes entry pages for all game routes. Netlify serves 404.html for unknown URLs.
+- Press **Ctrl+K** or **⌘K** to open the command palette.
+- On desktop, move the cursor across the gap in the homepage header to reveal three hidden games. The Playground also links to them.
+- On game pages, use the trophy button to view achievements saved in the browser.
+- Try **↑ ↑ ↓ ↓ ← → ← → B A**.
