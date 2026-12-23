@@ -42,6 +42,18 @@ describe('CommandPalette', () => {
 		cleanup();
 	});
 
+	it('puts both studies and contact actions before games on the portfolio', () => {
+		renderPalette();
+		setPaletteOpen(true);
+		const options = screen.getAllByRole('option').map((item) => item.textContent);
+		const firstGame = options.findIndex((text) => text.includes('Neon Ricochet'));
+		expect(firstGame).toBeGreaterThan(0);
+		for (const label of ['The SCI Club', 'Mardini’s Deli Cafe', 'Send me a message', 'Open résumé', 'GitHub', 'LinkedIn']) {
+			expect(options.slice(0, firstGame).some((text) => text.includes(label))).toBe(true);
+		}
+		expect(screen.queryByRole('option', { name: /Achievements/ })).not.toBeInTheDocument();
+	});
+
 	it.each([
 		['ultimate', 'Ultimate TicTacToe', '/tictactoe/ultimate'],
 		['friend', 'Play a friend online', '/tictactoe/online'],
