@@ -193,6 +193,22 @@ describe('open threes on 5×5', () => {
 		expect(chooseMove(cells, 'impossible', () => 0, 'X')).toBe(8);
 	});
 
+	it('defends against the forcing diagonal sequence from seeded game 111', () => {
+		// Previously O played 6 after 12, 16, 15. X then forced blocks at 13
+		// and 3 before creating two winning moves on the middle column.
+		let seed = 111;
+		const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+		const cells = Array(25).fill('');
+		let mark = 'X';
+		while (!getResult(cells)) {
+			const move = chooseMove(cells, mark === 'X' ? 'medium' : 'impossible', random, mark);
+			expect(cells[move]).toBe('');
+			cells[move] = mark;
+			mark = other(mark);
+		}
+		expect(getResult(cells).player).not.toBe('X');
+	});
+
 	it('never loses to Medium over many games', () => {
 		let losses = 0;
 		for (let game = 0; game < 12; game++) {

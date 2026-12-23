@@ -94,11 +94,14 @@ export function getOutcome(cells, toMove = nextPlayer(cells)) {
 
 // The cell that would complete a line for `player`, if there is one.
 function completingMove(cells, player) {
-	for (const line of linesOf(cells)) {
-		const marks = line.map((i) => cells[i]);
-		if (marks.filter((m) => m === player).length === line.length - 1 && marks.includes('')) {
-			return line[marks.indexOf('')];
+	lines: for (const line of linesOf(cells)) {
+		let gap = -1;
+		for (const i of line) {
+			if (cells[i] === player) continue;
+			if (cells[i] || gap !== -1) continue lines;
+			gap = i;
 		}
+		if (gap !== -1) return gap;
 	}
 	return null;
 }
@@ -233,32 +236,18 @@ function geometryFor(size) {
 	return geometryCache.get(size);
 }
 
-// How good the position is for `me`, who is about to move: open lines they're building minus open lines
-// the opponent is. A line one mark short of winning is a threat, and what matters is how many different
-// cells would finish one: me having any wins on the spot, while the opponent having two (an "open three")
-// can't be stopped, so both score close to a win rather than as ordinary line counts.
+// Only quiet positions reach this point. Negamax already resolved immediate wins and blocks.
 function evaluate(cells, me, lines) {
 	let total = 0;
-	let theirFinish = -1;
 	for (const line of lines) {
 		let mine = 0;
 		let theirs = 0;
-		let gap = -1;
 		for (const i of line) {
 			if (cells[i] === me) mine++;
 			else if (cells[i]) theirs++;
-			else gap = i;
 		}
-		if (mine && !theirs) {
-			if (mine === line.length - 1) return WIN_SCORE - 100;
-			total += LINE_VALUE[mine];
-		} else if (theirs && !mine) {
-			if (theirs === line.length - 1) {
-				if (theirFinish >= 0 && theirFinish !== gap) return 100 - WIN_SCORE;
-				theirFinish = gap;
-			}
-			total -= LINE_VALUE[theirs];
-		}
+		if (mine && !theirs) total += LINE_VALUE[mine];
+		else if (theirs && !mine) total -= LINE_VALUE[theirs];
 	}
 	return total;
 }
@@ -328,14 +317,23 @@ class OutOfBudget extends Error {}
 
 function negamax(search, cells, toMove, depth, alpha, beta, ply) {
 	if (++search.nodes > NODE_BUDGET) throw new OutOfBudget();
+	// Finish forcing sequences even at the horizon. A mandatory block can be
+	// far from the busiest cells and otherwise fall outside the search width.
+	if (completingMove(cells, toMove) !== null) return WIN_SCORE - ply;
+	const block = completingMove(cells, other(toMove));
+	if (block !== null) {
+		cells[block] = toMove;
+		const score = -negamax(search, cells, other(toMove), Math.max(0, depth - 1), -beta, -alpha, ply + 1);
+		cells[block] = '';
+		return score;
+	}
 	if (depth === 0) return evaluate(cells, toMove, search.geometry.lines);
 	const moves = nearbyMoves(cells, search.geometry, toMove, depth > 1).slice(0, SEARCH_WIDTH);
 	if (!moves.length) return 0; // board full
 	let best = -Infinity;
 	for (const i of moves) {
 		cells[i] = toMove;
-		const won = search.geometry.through[i].some((line) => line.every((j) => cells[j] === toMove));
-		const score = won ? WIN_SCORE - ply : -negamax(search, cells, other(toMove), depth - 1, -beta, -alpha, ply + 1);
+		const score = -negamax(search, cells, other(toMove), depth - 1, -beta, -alpha, ply + 1);
 		cells[i] = '';
 		if (score > best) best = score;
 		if (best > alpha) alpha = best;
@@ -346,12 +344,11 @@ function negamax(search, cells, toMove, depth, alpha, beta, ply) {
 
 // Iterative deepening: each pass searches a move deeper until the node budget runs out,
 // and the last pass that finished decides. `random` only breaks ties between the first moves tried.
-// `only` limits the first move to those cells.
-function searchMove(cells, me, random, only) {
+function searchMove(cells, me, random) {
 	const geometry = geometryFor(sizeOf(cells));
 	const board = [...cells];
 	const search = { geometry, nodes: 0 };
-	const roots = (only ?? emptyCells(board))
+	const roots = emptyCells(board)
 		.map((i) => [i, cellValue(board, i, me, geometry) + random() * 2])
 		.sort((a, b) => b[1] - a[1])
 		.slice(0, SEARCH_WIDTH + 4)
@@ -363,8 +360,7 @@ function searchMove(cells, me, random, only) {
 			let bestMove = roots[0];
 			for (const i of roots) {
 				board[i] = me;
-				const won = geometry.through[i].some((line) => line.every((j) => board[j] === me));
-				const score = won ? WIN_SCORE : -negamax(search, board, other(me), depth - 1, -Infinity, -bestScore, 1);
+				const score = -negamax(search, board, other(me), depth - 1, -Infinity, -bestScore, 1);
 				board[i] = '';
 				if (score > bestScore) {
 					bestScore = score;
@@ -381,18 +377,6 @@ function searchMove(cells, me, random, only) {
 		if (!(error instanceof OutOfBudget)) throw error;
 	}
 	return best;
-}
-
-// The cells that would leave `player` with two different forks, which no single move can stop
-function doubleForkMoves(cells, player, geometry) {
-	const doubles = [];
-	for (let i = 0; i < cells.length; i++) {
-		if (cells[i]) continue;
-		cells[i] = player;
-		if (forkMoves(cells, player, geometry).length >= 2) doubles.push(i);
-		cells[i] = '';
-	}
-	return doubles;
 }
 
 function chooseLargeMove(cells, difficulty, random, me) {
@@ -416,21 +400,10 @@ function chooseLargeMove(cells, difficulty, random, me) {
 		return pick(nearbyMoves(cells, geometry), random);
 	}
 
-	// Hard also looks for threats the search is too shallow to be sure about. A move that leaves two ways
-	// to finish a line wins by force, so take it, and stop the opponent's before it exists. The same goes
-	// one step earlier: a move that creates two such forks can't be answered, since each needs its own block.
-	const geometry = geometryFor(sizeOf(cells));
-	const board = [...cells];
-	const myForks = forkMoves(board, me, geometry);
-	if (myForks.length) return pick(myForks, random);
-	const theirForks = forkMoves(board, other(me), geometry);
-	if (theirForks.length === 1) return theirForks[0];
-	if (theirForks.length) return searchMove(cells, me, random, theirForks);
-	const myDoubles = doubleForkMoves(board, me, geometry);
-	if (myDoubles.length) return pick(myDoubles, random);
-	const theirDoubles = doubleForkMoves(board, other(me), geometry);
-	if (theirDoubles.length === 1) return theirDoubles[0];
-	if (theirDoubles.length) return searchMove(cells, me, random, theirDoubles);
+	// A fork wins next turn. For longer threats, search the replies since a
+	// forced block can prevent a seemingly decisive follow-up.
+	const forks = forkMoves([...cells], me);
+	if (forks.length) return pick(forks, random);
 	return searchMove(cells, me, random);
 }
 
