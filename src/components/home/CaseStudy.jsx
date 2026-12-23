@@ -22,7 +22,17 @@ export default function CaseStudy(props) {
 				<p class="eyebrow">Engineering case study</p>
 				<h1>{name()}</h1>
 				<p>{props.study.release}</p>
-				<p class="contribution">{props.study.role}</p>
+				<div class="study-intro">
+					<p class="contribution">{props.study.role}</p>
+					<Show when={props.study.play}>
+						<img
+							src={props.study.preview[0]}
+							alt="Pixel Rally in play with power-ups scattered between the two goals."
+							width="1100"
+							height="675"
+						/>
+					</Show>
+				</div>
 				<ProjectFacts project={props.project} />
 				<div class="card-links">
 					<PlayLink study={props.study} />

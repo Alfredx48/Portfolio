@@ -26,6 +26,27 @@
 	margin-top: 1rem;
 	color: var(--text);
 }
+.rally .study-intro {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	align-items: center;
+	gap: 1.25rem;
+	margin-top: 1.25rem;
+}
+.rally .contribution {
+	margin: 0;
+}
+.rally .study-intro img {
+	width: 100%;
+	height: auto;
+	border-radius: 0.75rem;
+	border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+	.rally .study-intro {
+		grid-template-columns: 1fr;
+	}
+}
 .study figure {
 	margin: 1.5rem 0;
 }
