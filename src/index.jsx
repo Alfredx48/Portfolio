@@ -17,6 +17,10 @@ const OnlineTicTacToe = lazy(() => import('./components/tictactoe/online/OnlineT
 const NeonRicochet = lazy(() => import('./components/neon-ricochet/NeonRicochet'));
 const GamesHub = lazy(() => import('./components/games/GamesHub'));
 
+// Replace the static case study with its interactive version.
+const root = document.getElementById('root');
+if (root.querySelector('.study')) await StudyPage.preload();
+root.replaceChildren();
 render(
 	() => (
 		<Router root={App}>
@@ -33,5 +37,5 @@ render(
 			<Route path="*" component={NotFound} />
 		</Router>
 	),
-	document.getElementById('root'),
+	root,
 );

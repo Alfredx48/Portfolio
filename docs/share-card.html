@@ -12,11 +12,32 @@ footer {display:flex;gap:70px; margin-top:74px;border-top:1px solid #637089;padd
 b {display:block;color:#65e4d6;font-size:22px;margin-top:10px}
 </style>
 <main>
-<header>alfredshaheen.dev · Junior Software Engineer</header>
+<header>alfredshaheen.dev · Software Engineer</header>
 <h1>Alfred Shaheen</h1>
 <p>React · TypeScript · Rails · PostgreSQL</p>
 <footer>
 <div>The SCI Club<b>Web · iOS · Android</b></div>
 <div>Mardini’s Deli Cafe<b>Ordering · Payments · Kitchen</b></div>
 </footer>
-</main></html>
+</main>
+<script>
+const cards = {
+	'the-sci-club': ['The SCI Club', 'React · TypeScript · Supabase · Capacitor', 'Community', '100+ members', 'Engineering', 'Private chat · Query performance'],
+	mardinis: ['Mardini’s Deli Cafe', 'React · Ruby on Rails · PostgreSQL · Stripe', 'Customer', 'Menu · Group orders · Pickup', 'Kitchen', 'Payment confirmation · Tickets'],
+	contact: ['Get in touch', 'Frontend · Backend · Full-stack', 'Alfred Shaheen', 'Software Engineer', 'Location', 'San Francisco Bay Area'],
+};
+const card = cards[location.hash.slice(1)];
+if (card) {
+	document.querySelector('header').textContent = 'Alfred Shaheen · alfredshaheen.dev';
+	const heading = document.querySelector('h1');
+	heading.textContent = card[0];
+	heading.style.fontSize = '100px';
+	document.querySelector('p').textContent = card[1];
+	document.querySelector('p').style.fontSize = '44px';
+	document.querySelectorAll('footer div').forEach((el, i) => {
+		el.firstChild.nodeValue = card[2 + 2 * i];
+		el.querySelector('b').textContent = card[3 + 2 * i];
+	});
+}
+</script>
+</html>

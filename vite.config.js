@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import solidPlugin from 'vite-plugin-solid';
 
-export default defineConfig({
-	plugins: [solidPlugin()],
+export default defineConfig(({ isSsrBuild }) => ({
+	plugins: [solidPlugin({ ssr: isSsrBuild })],
 	server: {
 		port: 3000,
 	},
@@ -14,4 +14,4 @@ export default defineConfig({
 		globals: true,
 		setupFiles: ['./src/test/setup.js'],
 	},
-});
+}));

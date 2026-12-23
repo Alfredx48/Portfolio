@@ -53,11 +53,11 @@ src/
     CommandPalette.jsx, Trophies.jsx, FoundMessage.jsx
   data/                     Project and playground content
   utils/                    Toasts, confetti, safe localStorage
-public/_redirects           Netlify SPA fallback
+scripts/prerender.js       Static studies, metadata, sitemap and Netlify routes
 ```
 
 To add a project, add an entry to [`src/data/projectData.js`](src/data/projectData.js). `source` is optional.
 
 ## Deployment
 
-The site is static and deployed on Netlify. `public/_redirects` sends every path to `index.html` so client-side routes work on refresh.
+The site is static and deployed on Netlify. The build prerenders both case studies, generates contact metadata and writes entry pages for all game routes. Netlify serves 404.html for unknown URLs.

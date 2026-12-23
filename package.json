@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build --manifest && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "vitest",
     "lint": "oxlint src vite.config.js --deny-warnings",

@@ -1,5 +1,6 @@
-import { A } from '@solidjs/router';
-import { onCleanup, onMount } from 'solid-js';
+import { pathKey, updateHead } from './data/pages';
+import { A, useLocation } from '@solidjs/router';
+import { createEffect, onCleanup, onMount } from 'solid-js';
 import CommandPalette from './components/CommandPalette';
 import FoundMessage from './components/FoundMessage';
 import Logo from './components/Logo';
@@ -11,6 +12,8 @@ import { toast } from './utils/toast';
 const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
 
 function App(props) {
+	const location = useLocation();
+	createEffect(() => updateHead(document, pathKey(location.pathname)));
 	onMount(() => {
 		let konamiProgress = 0;
 
