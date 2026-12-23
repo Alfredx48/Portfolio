@@ -53,7 +53,6 @@
 .contact-form input:focus,
 .contact-form textarea:focus {
 	border-color: var(--accent);
-	outline: none;
 }
 
 .contact-form .btn {

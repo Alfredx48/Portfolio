@@ -55,7 +55,10 @@
 }
 
 .socials a {
-	display: block;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
 	opacity: 0.85;
 	transition:
 		opacity 0.2s,
@@ -471,7 +474,7 @@ body:has(.home) .logo {
 		gap: 0.8rem;
 	}
 	.socials {
-		gap: 0.6rem;
+		gap: 0;
 	}
 	.socials img {
 		width: 21px;
@@ -510,13 +513,22 @@ body:has(.home) .logo {
 		padding: 0.6rem 0;
 	}
 }
-@media (max-width: 365px) {
-	.section-nav {
-		font-size: 0.73rem;
-		gap: 0.55rem;
+@media (max-width: 380px) {
+	.topbar {
+		padding: 0.9rem 0 0;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0;
 	}
 	.topbar .socials {
-		gap: 0.4rem;
+		grid-column: 2;
+		grid-row: 1;
+	}
+	.section-nav {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		justify-content: space-between;
+		font-size: 0.9rem;
 	}
 }
 @media (hover: none) {
@@ -572,4 +584,22 @@ body:has(.home) .logo {
 	color: var(--text-muted);
 	margin-top: 1rem;
 	padding-block: 0.65rem;
+}
+
+.section-nav a,
+.intro-actions a,
+.card-links a,
+.playground-more a,
+.direct-contact a,
+.back-link,
+.study footer a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+.card-links a::after {
+	margin-left: 0.3em;
+}
+.palette-hint {
+	min-height: 44px;
 }

@@ -186,7 +186,7 @@ const projectData = [
 		link: 'https://semi-addicting-games.netlify.app',
 		linkLabel: 'Live site',
 		source: 'https://github.com/Alfredx48/semi-addicting-games',
-		description: 'I rebuilt my 2022 school project in 2026 with touch controls, saved scores and online Tic-Tac-Toe.',
+		description: 'In 2026 I expanded our 2022 team project with touch controls, saved scores and online Tic-Tac-Toe.',
 		tech: ['React', 'Canvas', 'PeerJS', 'Vitest'],
 	},
 ];

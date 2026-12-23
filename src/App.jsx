@@ -52,11 +52,14 @@ function App(props) {
 
 	return (
 		<>
+			<a class="skip-link" href={location.pathname === '/' ? '#intro' : '#main-content'}>
+				Skip to main content
+			</a>
 			<A href="/" class="logo-link" aria-label="Home">
 				<Logo />
 			</A>
 			<FoundMessage />
-			<main>{props.children}</main>
+			<main id="main-content" tabindex="-1">{props.children}</main>
 			<Show when={isGame()}><Trophies /></Show>
 			<CommandPalette />
 		</>

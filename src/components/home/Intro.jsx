@@ -33,7 +33,7 @@ function Intro(props) {
 				<div class="secret-links">
 					<For each={secrets}>
 						{(secret) => (
-							<A href={secret.href} state={{ found: true }} class="secret-link">
+							<A href={secret.href} state={{ found: true }} class="secret-link" tabindex="-1" aria-hidden="true">
 								{secret.label}
 							</A>
 						)}
@@ -44,7 +44,7 @@ function Intro(props) {
 				</button>
 				<Socials />
 			</div>
-			<div class="intro-main">
+			<div id="intro" class="intro-main" tabindex="-1">
 				<div>
 					<p class="eyebrow">Software Engineer</p>
 					<h1 class="intro-name">Alfred Shaheen</h1>
