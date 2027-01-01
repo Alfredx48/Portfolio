@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Light up 2027</title>
+<meta name="description" content="Four rockets, four rings. Light up 2027 and open a New Year message from Alfred.">
+<meta property="og:title" content="Happy New Year! Can you light up 2027?">
+<meta property="og:description" content="Four rockets, four rings, one message at the end. From Alfred.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfredshaheen.dev/light-up-2027/">
+<link rel="canonical" href="https://alfredshaheen.dev/light-up-2027/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff3e6;--night:#2b0d3d;--pink:#ff5fa2;--mint:#7df0c8;--sun:#ffd95a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1,h2{font:400 clamp(34px,10vw,52px)/1.05 "Bagel Fat One",Figtree,sans-serif;margin:0;overflow-wrap:anywhere}
+p{margin:0}
+[hidden]{display:none!important}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:52px;padding:12px 22px;border-radius:26px;border:0;cursor:pointer;color:#2b0d3d;background:var(--sun)}
+button.soft{background:#5b2460;color:var(--ink)}
+button.text{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;padding:0 20px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+#hint{font-weight:700;font-size:19px;min-height:28px}
+#win{max-height:64%;overflow:auto;gap:10px;padding-top:20px;background:#3a1146e6;border-radius:28px 28px 0 0}
+.wish{font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+.row a{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<section class="panel" id="start">
+  <h1 id="hello">Light up 2027</h1>
+  <p>Tap to launch. Tap again when the rocket is inside the ring. Four rockets, and no two fly the same.</p>
+  <button id="go">Start</button>
+</section>
+<section class="panel" id="play" hidden>
+  <p id="hint" role="status"></p>
+  <button class="text" id="skip">Skip to the message</button>
+</section>
+<section class="panel" id="win" hidden>
+  <h2 id="greet" tabindex="-1">happy new years,</h2>
+  <p class="wish">hope you have blessed year🌠✨</p>
+  <p>- from Alfred</p>
+  <p id="score"></p>
+  <div class="row"><button class="text" id="again">Play again</button><a href="https://semi-addicting-games.netlify.app/">More games</a></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('sky'),c=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HINT=['Tap anywhere to launch.','Next one starts the same. Tap to launch.','Knuckleball. Tap to launch.','Last one. Don’t trust it. Tap to launch.'];
+const COL=['#ff5fa2','#7df0c8','#ffd95a','#ff8a5c'],NUM='2027';
+let W,H,stars,pts=[[],[],[],[]],lit=0,tries=0,miss=0,mode='start',rk=null,sparks=[],shown=[0,0,0,0],last=0,skipped=false,show=0;
+const raw=(()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return''}})();
+const who=raw.replace(/[-_+]+/g,' ').trim().slice(0,24).replace(/(^|\s)\S/g,x=>x.toUpperCase());
+if(who)$('hello').textContent=who+', light up 2027';
+const colX=i=>W/2+(i-1.5)*Math.min(W*.225,130),ringY=()=>H*.23,size=()=>Math.min(W*.3,170,H*.25);
+const ringR=()=>Math.min(W*.095,54)*(1+Math.min(miss,6)*.1);
+function fit(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:70},(_,i)=>[(i*137.5)%W,(i*i*31.7)%(H*.5),.6+(i%3)*.5]);
+  const o=document.createElement('canvas'),s=Math.ceil(size());o.width=o.height=s*1.2;
+  const q=o.getContext('2d',{willReadFrequently:true}),step=Math.max(4,s/24);
+  [...NUM].forEach((n,i)=>{q.clearRect(0,0,o.width,o.height);q.font=`400 ${s}px "Bagel Fat One",Arial Black,sans-serif`;q.textAlign='center';q.textBaseline='middle';q.fillText(n,o.width/2,o.height/2);
+    const a=q.getImageData(0,0,o.width,o.height).data;pts[i]=[];
+    for(let y=0;y<o.height;y+=step)for(let x=0;x<o.width;x+=step)if(a[((y|0)*o.width+(x|0))*4+3]>120)pts[i].push([x-o.width/2,y-o.height/2,Math.random()*6.3])});
+}
+const dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+function hill(y,a,f,k){c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+12;x+=12)c.lineTo(x,y-a*(Math.sin(x/W*k+1)+.5*Math.sin(x/W*k*2.3)));c.lineTo(W,H);c.fill()}
+function scene(t){
+  const g=c.createLinearGradient(0,0,0,H*.66);g.addColorStop(0,'#2b0d3d');g.addColorStop(.6,'#7a1f63');g.addColorStop(1,'#ff7a5c');c.fillStyle=g;c.fillRect(0,0,W,H);
+  stars.forEach(([x,y,r],i)=>{c.globalAlpha=calm?.6:.45+.35*Math.sin(t/700+i);dot(x,y,r,'#fff3e6')});c.globalAlpha=1;
+  hill(H*.6,H*.025,'#a63263',7);hill(H*.635,H*.018,'#6b1f57',11);
+  const w=c.createLinearGradient(0,H*.65,0,H);w.addColorStop(0,'#6a1f58');w.addColorStop(.3,'#3a1146');w.addColorStop(1,'#250a35');c.fillStyle=w;c.fillRect(0,H*.65,W,H);
+  for(let i=0;i<4;i++)if(shown[i]){c.fillStyle=COL[i];for(let k=0;k<7;k++){c.globalAlpha=.34-k*.04;const l=size()*(.55-k*.04);c.fillRect(colX(i)-l/2+(calm?0:Math.sin(t/500+k*2+i)*6),H*.67+k*11,l,3)}}
+  c.globalAlpha=1;
+}
+function frame(t){
+  const dt=Math.min(t-last,40)/1000;last=t;scene(t);
+  for(let i=0;i<4;i++){
+    if(shown[i]){shown[i]=Math.min(1,shown[i]+dt*1.6);const e=1-(1-shown[i])**3,r=Math.max(1.5,size()/62);
+      pts[i].forEach(([x,y,p])=>{c.globalAlpha=calm?1:.78+.22*Math.sin(t/260+p);dot(colX(i)+x*e,ringY()+y*e,r,COL[i])});c.globalAlpha=1}
+    else{c.strokeStyle=COL[i];c.setLineDash([7,7]);c.lineWidth=i===lit&&mode!=='start'?5:2.5;c.globalAlpha=i===lit||mode==='start'?1:.45;c.beginPath();c.arc(colX(i),ringY(),i===lit?ringR():Math.min(W*.095,54),0,7);c.stroke();c.setLineDash([]);c.globalAlpha=1}
+  }
+  if(mode==='ready'||mode==='start')body(colX(Math.min(lit,3)),H*.645,COL[Math.min(lit,3)],0);
+  if(mode==='fly'){
+    rk.t+=dt*rk.k;const o=pos(lit,rk.t,rk.s),vx=o.x-rk.x,vy=o.y-rk.y;
+    const want=o.dead?Math.sin(rk.t*16)*.35:Math.hypot(vx,vy)>.3?Math.atan2(vx,-vy):rk.a;
+    rk.a+=Math.atan2(Math.sin(want-rk.a),Math.cos(want-rk.a))*Math.min(1,dt*16);rk.x=o.x;rk.y=o.y;
+    if(!calm)sparks.push({x:o.x-Math.sin(rk.a)*26,y:o.y+Math.cos(rk.a)*26,vx:(Math.random()-.5)*36,vy:o.dead?-30:30,l:.5,r:o.dead?3:2,c:o.dead?'#b98aa8':'#ffd95a'});
+    body(o.x,o.y,COL[lit],!o.dead,rk.a);if(o.y<ringY()-ringR()-50)fail('Too late!')}
+  sparks=sparks.filter(s=>(s.l-=dt)>0);
+  sparks.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=130*dt;c.globalAlpha=Math.min(1,s.l);dot(s.x,s.y,s.r,s.c)});c.globalAlpha=1;
+  if(mode==='win'&&!calm&&t>show){show=t+900+Math.random()*900;boom(W*(.1+Math.random()*.8),H*(.06+Math.random()*.34),COL[Math.random()*4|0],38)}
+  requestAnimationFrame(frame);
+}
+// Flight paths. T is seconds since launch, s holds this launch's random numbers.
+function pos(i,T,s){
+  const X=colX(i),y0=H*.62,rY=ringY(),R=Math.min(W*.095,54);
+  if(i===0)return{x:X,y:y0-H*.27*T};
+  if(i===1){ // Cut the engine, then sprint through the ring after a random pause.
+    const cut=.32+.38*s[0],restart=cut+.14+.46*s[1],coast=y0-H*.27*cut;
+    if(T<cut)return{x:X,y:y0-H*.27*T};
+    if(T<restart)return{x:X,y:coast,dead:1};
+    return{x:X,y:coast-Math.min(H*1.42,R*25)*(T-restart)}}
+  if(i===2){ // Sweep sideways at full speed through the exact center on every launch.
+    const arrival=.68+.26*s[0],u=T-arrival,dir=s[1]<.5?-1:1;
+    const sweep=dir*R*2.55*Math.sin(u*(10+3*s[2]))*Math.min(1,T*5);
+    return{x:X+sweep,y:rY-(y0-rY)*u/arrival}}
+  // finale: rush up, engine dies, relight, loop the ring once or twice, then dive through it
+  const ry=ringR()*1.9,rx=Math.min(ry,W-X-16),yb=rY+ry,stall=.45+.7*s[0],n=s[1]<.5?1:2,loop=.85*n;
+  if(T<.7){const u=T/.7;return{x:X-Math.sin(u*6.283)*Math.min(W,560)*.06*(1-u),y:y0+(yb-y0)*(1-(1-u)**2)}}
+  T-=.7;if(T<stall)return{x:X,y:yb+Math.sin(T/stall*Math.PI)*H*.05,dead:1};
+  T-=stall;if(T<loop){const a=T/.85*6.283,d=s[2]<.5?-1:1;return{x:X+d*Math.sin(a)*rx,y:rY+Math.cos(a)*ry}}
+  return{x:X,y:yb-H*.44*(T-loop),dive:1};
+}
+function body(x,y,f,fire,a=0){
+  const k=Math.min(W/390,1.4);c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);
+  c.fillStyle='#e8c9a8';c.fillRect(-1.5,12,3,26);
+  if(fire){c.fillStyle='#ffd95a';c.beginPath();c.moveTo(-6,15);c.quadraticCurveTo(0,42+Math.random()*16,6,15);c.fill()}
+  c.fillStyle='#fff3e6';c.fillRect(-7,-14,14,29);c.fillStyle=f;c.fillRect(-7,-6,14,7);c.fillRect(-7,6,14,5);
+  c.beginPath();c.moveTo(-10,-13);c.lineTo(0,-31);c.lineTo(10,-13);c.fill();c.fillStyle='#2b0d3d33';c.fillRect(2,-14,5,29);c.restore();
+}
+function boom(x,y,f,n){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=60+Math.random()*190;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5+Math.random()*.9,r:1.5+Math.random()*2,c:i%4?f:'#fff3e6'})}}
+const say=s=>$('hint').textContent=s;
+function view(v){for(const i of['start','play','win'])$(i).hidden=i!==v}
+function fail(s){miss++;boom(rk.x,rk.y,'#b98aa8',12);mode='ready';say(s+' Tap to try again.')}
+function press(){
+  if(mode==='ready'){tries++;mode='fly';rk={t:0,x:colX(lit),y:H*.62,a:0,k:miss>3?.85:1,s:[Math.random(),Math.random(),Math.random()]};say('Tap inside the ring!')}
+  else if(mode==='fly'){
+    const d=rk.y-ringY(),o=pos(lit,rk.t,rk.s);
+    if(Math.hypot(rk.x-colX(lit),d)<=ringR()+8){boom(rk.x,rk.y,COL[lit],calm?16:60);shown[lit]=.01;lit++;miss=0;
+      if(lit>3){mode='wait';say('You did it!');setTimeout(win,1100)}else{mode='ready';say(HINT[lit])}}
+    else fail(lit===3&&!o.dive?'It faked you out!':d>0?'Too early!':'Too late!');
+  }
+}
+function win(){
+  mode='win';lit=4;shown=shown.map(x=>x||.01);view('win');
+  $('score').textContent=skipped?'':tries===4?'4 for 4. Perfect run.':`You did it in ${tries} launches.`;
+  $('greet').focus({preventScroll:true});
+}
+function begin(){lit=tries=miss=0;shown=[0,0,0,0];skipped=false;mode='ready';view('play');say(HINT[lit])}
+$('go').onclick=$('again').onclick=begin;
+$('skip').onclick=()=>{skipped=true;win()};
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))press()});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();press()}});
+addEventListener('resize',()=>{fit();});
+fit();requestAnimationFrame(frame);
+document.fonts?.load('400 60px "Bagel Fat One"','2027').then(fit).catch(()=>{});
+}
+</script></body></html>
