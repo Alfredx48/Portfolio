@@ -43,9 +43,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <button class="text" id="skip">Skip to the message</button>
 </section>
 <section class="panel" id="win" hidden>
-  <h2 id="greet" tabindex="-1">Happy New Year!</h2>
-  <p class="wish">Hope you have a blessed new year, with good health and good people around you.</p>
-  <p>From Alfred</p>
+  <h2 id="greet" tabindex="-1">happy new years,</h2>
+  <p class="wish">hope you have blessed year🌠✨</p>
+  <p>- from Alfred</p>
   <p id="score"></p>
   <div class="row"><button id="copy">Copy my score</button></div>
   <div class="row"><button class="text" id="again">Play again</button><a href="https://semi-addicting-games.netlify.app/">More games</a></div>
@@ -142,7 +142,6 @@ function press(){
 }
 function win(){
   mode='win';lit=4;shown=shown.map(x=>x||.01);view('win');
-  $('greet').textContent='Happy New Year'+(who?', '+who:'')+'!';
   $('score').textContent=skipped?'':tries===4?'4 for 4. Perfect run.':`You did it in ${tries} launches.`;
   $('copy').textContent='Copy my score';$('greet').focus({preventScroll:true});
 }
