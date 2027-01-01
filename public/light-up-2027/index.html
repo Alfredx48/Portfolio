@@ -93,7 +93,9 @@ function frame(t){
     const want=o.dead?Math.sin(rk.t*16)*.35:Math.hypot(vx,vy)>.3?Math.atan2(vx,-vy):rk.a;
     rk.a+=Math.atan2(Math.sin(want-rk.a),Math.cos(want-rk.a))*Math.min(1,dt*16);rk.x=o.x;rk.y=o.y;
     if(!calm)sparks.push({x:o.x-Math.sin(rk.a)*26,y:o.y+Math.cos(rk.a)*26,vx:(Math.random()-.5)*36,vy:o.dead?-30:30,l:.5,r:o.dead?3:2,c:o.dead?'#b98aa8':'#ffd95a'});
-    body(o.x,o.y,COL[lit],!o.dead,rk.a);if(o.y<ringY()-ringR()-50)fail('Too late!')}
+    body(o.x,o.y,COL[lit],!o.dead,rk.a);
+    // The final rocket can loop above the miss line before its scoring pass.
+    if((lit!==3||o.dive)&&o.y<ringY()-ringR()-50)fail('Too late!')}
   sparks=sparks.filter(s=>(s.l-=dt)>0);
   sparks.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=130*dt;c.globalAlpha=Math.min(1,s.l);dot(s.x,s.y,s.r,s.c)});c.globalAlpha=1;
   if(mode==='win'&&!calm&&t>show){show=t+900+Math.random()*900;boom(W*(.1+Math.random()*.8),H*(.06+Math.random()*.34),COL[Math.random()*4|0],38)}
