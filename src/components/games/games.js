@@ -55,4 +55,14 @@ export const GAMES = [
 		empty: 'No bets yet. Pick a winner and see if you’re right.',
 		achievements: hasPrefix('rpc-'),
 	},
+	{
+		id: 'light-up-2027',
+		name: 'Light Up 2027',
+		href: '/light-up-2027/',
+		// A standalone page in public/, so the link needs a full page load instead of the router
+		external: true,
+		icon: '🎆',
+		description: 'A New Year card you have to earn. Tap to burst four fireworks inside their rings: one flies straight, one speeds up, one’s a knuckleball, and the last one fakes you out. Add #name to the link to greet someone by name.',
+		cta: 'Nothing to save here. Try to go four for four.',
+	},
 ];

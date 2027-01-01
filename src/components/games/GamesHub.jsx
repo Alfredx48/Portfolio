@@ -1,5 +1,6 @@
 import { A } from '@solidjs/router';
 import { For, onMount, Show } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 import { ACHIEVEMENTS, unlocked } from '../../state/achievements';
 import { load, save } from '../../utils/storage';
 import { formatTime } from '../memory-game/deck';
@@ -104,9 +105,9 @@ function GamesHub() {
 									</div>
 								</Show>
 
-								<A href={game.href} class="btn games-play" aria-label={`Play ${game.name}`}>
+								<Dynamic component={game.external ? 'a' : A} href={game.href} target={game.external ? '_self' : undefined} class="btn games-play" aria-label={`Play ${game.name}`}>
 									Play <span aria-hidden="true">→</span>
-								</A>
+								</Dynamic>
 							</li>
 						);
 					}}

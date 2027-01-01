@@ -41,6 +41,13 @@ describe('GamesHub', () => {
 		}
 	});
 
+	it('opens the standalone New Year card with a full page load', () => {
+		renderHub();
+		const link = within(card('Light Up 2027')).getByRole('link', { name: 'Play Light Up 2027' });
+		expect(link).toHaveAttribute('href', '/light-up-2027/');
+		expect(link).toHaveAttribute('target', '_self');
+	});
+
 	it('invites a first game when nothing is stored, and never crashes', () => {
 		renderHub();
 		expect(within(card('TicTacToe')).getByText(/Not played yet/)).toBeInTheDocument();
