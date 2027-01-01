@@ -102,9 +102,9 @@ function frame(t){
 }
 // Flight paths. T is seconds since launch, s holds this launch's random numbers.
 function pos(i,T,s){
-  const X=colX(i),y0=H*.62,rY=ringY(),y=y0-H*.27*T;
+  const X=colX(i),y0=H*.62,rY=ringY(),y=y0-H*(i===2 ? .31 : .27)*T;
   if(i===0)return{x:X,y};
-  if(i===1){const k=.35+.7*s[0];return{x:X,y:y0-H*.27*Math.min(T,k)-H*.56*Math.max(0,T-k)}}
+  if(i===1){const k=.35+.7*s[0];return{x:X,y:y0-H*.27*Math.min(T,k)-H*.63*Math.max(0,T-k)}}
   if(i===2){ // knuckleball: wild on the way up, always catchable at the ring
     const far=Math.min(1,Math.abs((y-rY)/(y0-rY))*2.2),e=(.3+.7*far)*Math.min(1,T*3);
     return{x:X+Math.min(W,560)*.19*e*(.6*Math.sin(5.3*T+s[0]*6.3)+.4*Math.sin(9.1*T+s[1]*6.3)),y}}
